@@ -1,0 +1,176 @@
+/* Self-sufficient Hospital TPA tools & Google AI core panel. Colours from src/config/theme.ts. */
+
+.wrap {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid var(--color-divider);
+}
+
+.head h2 {
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-divider);
+  border-top: 4px solid var(--color-secondary);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.toolTitle {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.toolSub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-small);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.formStack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.35rem 0.65rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.outputBox {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+.metricList {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.metricList > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: var(--size-small);
+}
+
+.metricList dt { color: var(--color-text-muted); }
+.metricList dd { margin: 0; font-weight: 700; }
+
+.highlightRow {
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-control);
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+}
+.highlightRow dt,
+.highlightRow dd { color: var(--color-warn); font-weight: 700; }
+
+.goodCallout {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-left: 4px solid var(--color-good);
+  border-radius: var(--radius-control);
+  background: var(--color-good-soft);
+  color: var(--color-good);
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.waitNote {
+  margin: 0;
+  font-size: var(--size-small);
+  color: var(--color-text);
+}
+
+.stackList {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.stackItem {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+.stackItem dt {
+  font-size: var(--size-small);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.stackItem dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--size-small);
+  color: var(--color-text-muted);
+}
+
+.healthRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.healthMsg {
+  margin: 0;
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--color-good);
+}
+
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

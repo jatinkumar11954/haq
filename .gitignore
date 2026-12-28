@@ -1,0 +1,22 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Original hand-over files, kept on this computer only
+/Haq_samples.zip
+/Case_1_hospital.jpg
+/*.pdf
+
+# Pitch and judge answers, kept on this computer only
+/pitch-kit/
+
+# Reports from npm run test:real
+/test-report/
+
+# Kaggle writeup media & submission assets, kept on this computer only
+/kaggle-submission/

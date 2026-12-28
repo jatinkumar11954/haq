@@ -1,0 +1,5 @@
+.page :is(h2):not(section h2) { margin-top: 2rem; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: var(--size-small); }
+.swatches li { display: grid; }
+.swatch { height: 3.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.verdicts { display: grid; gap: 1rem; }

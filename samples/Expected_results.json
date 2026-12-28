@@ -1,0 +1,68 @@
+[
+  {
+    "file": "Case_1_wrong_rejection.pdf",
+    "verdict": "LOOKS_WRONG",
+    "insurer_clause": "4.2(b)",
+    "policy_start": "2023-03-10",
+    "admission": "2026-10-04",
+    "completed_months": 42,
+    "required_months": 24,
+    "proof": [
+      "Letter p1: cites 4.2(b)",
+      "Policy p2: start date, renewals, clause 4.2(b), clause 4.3",
+      "Hospital p3: admission date"
+    ],
+    "next_step": "Draft a reply asking the insurer to reconsider"
+  },
+  {
+    "file": "Case_2_valid_rejection.pdf",
+    "verdict": "LOOKS_VALID",
+    "insurer_clause": "4.2(b)",
+    "policy_start": "2026-01-15",
+    "admission": "2026-11-12",
+    "completed_months": 9,
+    "required_months": 24,
+    "waiting_period_ends": "2028-01-15",
+    "proof": [
+      "Letter p1: cites 4.2(b)",
+      "Policy p2: start date, no transferred policy",
+      "Hospital p3: admission date, not an accident"
+    ],
+    "next_step": "Explain why; do not draft a challenge claiming the wait is over"
+  },
+  {
+    "file": "Case_3_more_papers_needed.pdf",
+    "verdict": "NEED_MORE_PAPERS",
+    "insurer_clause": "4.2(a)",
+    "policy_start": "2024-07-01",
+    "admission": "2026-08-20",
+    "completed_months": 25,
+    "required_months": 36,
+    "why": "The 36-month wait is unfinished, but applies only if the condition was pre-existing. No page proves when it was first diagnosed or treated.",
+    "missing_papers": [
+      "Earlier consultation record the insurer relied on",
+      "First diagnosis or prescription record",
+      "Proposal form with health declarations"
+    ],
+    "next_step": "Draft a request for the consultation record"
+  },
+  {
+    "file": "Case_4_room_rent_check.pdf",
+    "verdict": "COST_WARNING",
+    "clauses": [
+      "5.1",
+      "5.3"
+    ],
+    "room_limit_per_day": 5000,
+    "room_selected_per_day": 8000,
+    "payable_ratio": 0.625,
+    "total_bill": 284000,
+    "insurer_estimate": 200000,
+    "family_estimate": 84000,
+    "family_breakdown": {
+      "room_difference": 9000,
+      "associated_charges": 75000
+    },
+    "next_step": "Show that the Rs 5,000 room avoids these deductions, if other charges stay the same"
+  }
+]

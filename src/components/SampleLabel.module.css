@@ -1,0 +1,12 @@
+.label {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 2px solid var(--color-warn);
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+  font-weight: 700;
+  text-align: center;
+}
