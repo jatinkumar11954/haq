@@ -14,6 +14,7 @@ import { FlowSteps } from "./FlowSteps";
 import { NeededPapers } from "./NeededPapers";
 import { Proof } from "./Proof";
 import { ProofMeter } from "./ProofMeter";
+import { ReadAloud } from "./ReadAloud";
 import { ScreenTop } from "./ScreenTop";
 
 type Props = {
@@ -71,7 +72,13 @@ export function Result({ language, analysis, seconds, pages, onAddMore, onReply,
       <FlowSteps current="result" text={text.flowSteps} />
 
       <section className="verdict" style={{ color: `var(--color-${tone})`, background: `var(--color-${tone}-soft)` }}>
-        <h1 tabIndex={-1}>{text.verdicts[decision.basis]}</h1>
+        <div className="verdict-top">
+          <h1 tabIndex={-1}>{text.verdicts[decision.basis]}</h1>
+          <ReadAloud
+            language={language}
+            spokenText={[text.verdicts[decision.basis], ...explain(analysis, language)].join(". ")}
+          />
+        </div>
         {explain(analysis, language).map((sentence) => <p key={sentence}>{sentence}</p>)}
       </section>
 

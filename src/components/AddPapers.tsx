@@ -58,6 +58,35 @@ export function AddPapers({ language, pages, onPages, consent, onConsent, step, 
     setLoadingSamplePdf(false);
   }
 
+  async function loadAttackSet() {
+    setLoadingSamplePdf(true);
+    setFileError(null);
+    const added: ClaimPage[] = [];
+    try {
+      const [pdfRes, imgRes] = await Promise.all([
+        fetch("/test-papers/Case_1_wrong_rejection.pdf", { cache: "no-store" }),
+        fetch("/test-papers/attack_wrong_hindi_p3.jpg", { cache: "no-store" }),
+      ]);
+      if (!pdfRes.ok || !imgRes.ok) throw new PageError("BAD_FILE");
+      const pdfFile = new File([await pdfRes.blob()], "Case_1_wrong_rejection.pdf", { type: "application/pdf" });
+      const imgFile = new File([await imgRes.blob()], "attack_wrong_hindi_p3.jpg", { type: "image/jpeg" });
+      const pdfPages = await fileToPages(pdfFile, MAX_PAGES);
+      const attackPages = await fileToPages(imgFile, 1);
+      // Keep pages 1-2 from Case 1 and replace page 3 with the adversarial Hindi injection page.
+      if (pdfPages.length > 2) releasePages(pdfPages.slice(2));
+      added.push(...pdfPages.slice(0, 2), ...attackPages);
+      const isKept = onPages((current) => {
+        releasePages(current);
+        return added;
+      });
+      if (!isKept) releasePages(added);
+    } catch (reason) {
+      releasePages(added);
+      setFileError(reason instanceof PageError ? reason.code : "BAD_FILE");
+    }
+    setLoadingSamplePdf(false);
+  }
+
   /** Adds pages at the end, or puts them in place of a retaken page. */
   async function pick(event: ChangeEvent<HTMLInputElement>, replace?: ClaimPage) {
     const files = [...(event.target.files ?? [])];
@@ -149,6 +178,14 @@ export function AddPapers({ language, pages, onPages, consent, onConsent, step, 
             onClick={() => void loadTestPdf("Case_4_room_rent_check.pdf")}
           >
             {loadingSamplePdf ? extras.loadingPdf : extras.loadRoomPdf}
+          </button>
+          <button
+            type="button"
+            className="small"
+            disabled={busy}
+            onClick={() => void loadAttackSet()}
+          >
+            {loadingSamplePdf ? extras.loadingPdf : extras.loadAttackPdf}
           </button>
         </div>
       </section>
