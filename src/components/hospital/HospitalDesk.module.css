@@ -253,6 +253,40 @@
   align-items: start;
 }
 
+.leftColumn {
+  display: grid;
+  gap: 1rem;
+}
+
+.deskArtCard {
+  margin: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.deskArtImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-surface-subtle);
+}
+
+.deskArtCaption {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface-subtle);
+  font-size: var(--size-small);
+  color: var(--color-text-muted);
+}
+
+.deskArtCaption strong {
+  color: var(--color-good);
+}
+
 .queuePanel {
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-card);

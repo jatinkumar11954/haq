@@ -22,17 +22,54 @@ export function FamilyAwareness({ language }: { language: Language }) {
           <p className={styles.sectionIntro}>{text.rightsIntro}</p>
         </div>
 
-        <div className={styles.cardGrid}>
-          {text.cards.map((card) => (
-            <article key={card.id} className={styles.awarenessCard}>
-              <div className={styles.iconWrap} aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d={CARD_ICONS[card.id]} />
-                </svg>
-              </div>
-              <h3>{card.title}</h3>
-              <p className={styles.cardBody}>{card.body}</p>
-              <p className={styles.cardTip}>{card.tip}</p>
+        <div className={styles.awarenessLayout}>
+          <figure className={styles.artCard}>
+            <img
+              src="/images/family-awareness.png"
+              alt={text.rightsHeading}
+              width={768}
+              height={1024}
+              loading="lazy"
+              className={styles.artImage}
+            />
+            <figcaption className={styles.artCaption}>{text.rightsIntro}</figcaption>
+          </figure>
+
+          <div className={styles.cardGrid}>
+            {text.cards.map((card) => (
+              <article key={card.id} className={styles.awarenessCard}>
+                <div className={styles.iconWrap} aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={CARD_ICONS[card.id]} />
+                  </svg>
+                </div>
+                <h3>{card.title}</h3>
+                <p className={styles.cardBody}>{card.body}</p>
+                <p className={styles.cardTip}>{card.tip}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.whySection} aria-labelledby="why-haq-heading">
+        <div className={styles.sectionHead}>
+          <h2 id="why-haq-heading">{text.whyHeading}</h2>
+          <p className={styles.sectionIntro}>{text.whyIntro}</p>
+        </div>
+
+        <div className={styles.whyGrid}>
+          {text.whyItems.map((item) => (
+            <article key={item.id} className={styles.whyCard}>
+              <h3>{item.title}</h3>
+              <p className={styles.whyRisk}>
+                <span className={styles.whyBadgeRisk}>{text.chatLabel}</span>
+                <span>{item.chatRisk}</span>
+              </p>
+              <p className={styles.whyHaq}>
+                <span className={styles.whyBadgeHaq}>{text.haqLabel}</span>
+                <span>{item.haqWay}</span>
+              </p>
             </article>
           ))}
         </div>

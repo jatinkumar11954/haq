@@ -1,4 +1,4 @@
-/* Patient rights awareness & Google Gemini core pipeline. Colours from src/config/theme.ts. */
+/* Patient rights awareness (with left editorial artwork), Why Haq comparison & Google Gemini pipeline. Colours from src/config/theme.ts. */
 
 .wrap {
   grid-column: 1 / -1;
@@ -15,8 +15,43 @@
 
 .sectionIntro {
   margin: 0 0 1.25rem;
-  max-width: 66ch;
+  max-width: 68ch;
   color: var(--color-text-muted);
+}
+
+.awarenessLayout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.artCard {
+  margin: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.artImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--color-surface-subtle);
+}
+
+.artCaption {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-size: var(--size-small);
+  font-weight: 600;
 }
 
 .cardGrid {
@@ -28,7 +63,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  padding: 1.25rem;
+  padding: 1.2rem;
   border: 1px solid var(--color-divider);
   border-top: 4px solid var(--color-primary);
   border-radius: var(--radius-card);
@@ -57,7 +92,7 @@
 
 .awarenessCard h3 {
   margin: 0.15rem 0 0;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
 }
 
 .cardBody {
@@ -74,6 +109,75 @@
   color: var(--color-text);
   font-size: var(--size-small);
   font-weight: 600;
+}
+
+.whySection {
+  padding: 1.5rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.whyGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.whyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border: 1px solid var(--color-divider);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+.whyCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.whyRisk,
+.whyHaq {
+  margin: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--size-small);
+  line-height: 1.5;
+}
+
+.whyRisk {
+  color: var(--color-text-muted);
+}
+
+.whyHaq {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--color-good-soft);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.whyBadgeRisk,
+.whyBadgeHaq {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.whyBadgeRisk {
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+}
+
+.whyBadgeHaq {
+  background: var(--color-surface);
+  color: var(--color-good);
 }
 
 .pipelineSection {
@@ -126,10 +230,11 @@
 
 @media (min-width: 44rem) {
   .cardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .whyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stageGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 64rem) {
-  .cardGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .awarenessLayout { grid-template-columns: 20rem minmax(0, 1fr); }
   .stageGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

@@ -12,6 +12,8 @@ samples/Expected_results.json
 *.pdf
 pitch-kit
 test-report
+kaggle-submission
+.playwright-mcp
 scripts
 .agents
 .coderabbit.yaml

@@ -465,48 +465,65 @@ export function HospitalDesk() {
           </section>
         ) : (
           <div className={styles.workspace}>
-            <section className={styles.queuePanel} aria-labelledby="queue-heading">
-              <div className={styles.queueHeader}>
-                <h2 id="queue-heading" className={styles.queueHeading}>
-                  {deskText.queueTitle(visibleCases.length, cases.length)}
-                </h2>
-              </div>
+            <div className={styles.leftColumn}>
+              <section className={styles.queuePanel} aria-labelledby="queue-heading">
+                <div className={styles.queueHeader}>
+                  <h2 id="queue-heading" className={styles.queueHeading}>
+                    {deskText.queueTitle(visibleCases.length, cases.length)}
+                  </h2>
+                </div>
 
-              <ul className={styles.queueList}>
-                {visibleCases.map((item) => {
-                  const selected = activeCase?.id === item.id;
-                  const { decision } = item.analysis;
-                  const tone = decision.basis === "ROOM_WITHIN_LIMIT" ? "good" : VERDICT_TONES[decision.verdict];
-                  const proof = caseProofCounts(item);
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        aria-current={selected ? "true" : undefined}
-                        className={`${styles.queueItem} ${selected ? styles.queueItemActive : ""}`}
-                        onClick={() => {
-                          setSelectedId(item.id);
-                          setActionError(null);
-                        }}
-                      >
-                        <div className={styles.queueItemTop}>
-                          <span className={`${styles.token} tabular`}>{item.token}</span>
-                          <span className={`pill pill-${tone}`}>
-                            {claimText.verdicts[decision.basis]}
+                <ul className={styles.queueList}>
+                  {visibleCases.map((item) => {
+                    const selected = activeCase?.id === item.id;
+                    const { decision } = item.analysis;
+                    const tone = decision.basis === "ROOM_WITHIN_LIMIT" ? "good" : VERDICT_TONES[decision.verdict];
+                    const proof = caseProofCounts(item);
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          aria-current={selected ? "true" : undefined}
+                          className={`${styles.queueItem} ${selected ? styles.queueItemActive : ""}`}
+                          onClick={() => {
+                            setSelectedId(item.id);
+                            setActionError(null);
+                          }}
+                        >
+                          <div className={styles.queueItemTop}>
+                            <span className={`${styles.token} tabular`}>{item.token}</span>
+                            <span className={`pill pill-${tone}`}>
+                              {claimText.verdicts[decision.basis]}
+                            </span>
+                          </div>
+                          <span className={styles.queueTitle}>{titleOf(item)}</span>
+                          <span className={styles.queueMeta}>
+                            <span>{deskText.departments[item.departmentKey]}</span>
+                            <span className="tabular">{proof.proven}/{proof.checked}</span>
                           </span>
-                        </div>
-                        <span className={styles.queueTitle}>{titleOf(item)}</span>
-                        <span className={styles.queueMeta}>
-                          <span>{deskText.departments[item.departmentKey]}</span>
-                          <span className="tabular">{proof.proven}/{proof.checked}</span>
-                        </span>
-                        <span className={styles.queueStage}>{deskText.stages[item.stage]}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+                          <span className={styles.queueStage}>{deskText.stages[item.stage]}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+
+              <figure className={styles.deskArtCard}>
+                <img
+                  src="/images/hospital-privacy.png"
+                  alt={deskText.privacyBadge}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  className={styles.deskArtImg}
+                />
+                <figcaption className={styles.deskArtCaption}>
+                  <strong>{deskText.privacyBadge}</strong>
+                  <span>{deskText.subtitle}</span>
+                </figcaption>
+              </figure>
+            </div>
 
             {activeCase && (
               <CaseInspector
