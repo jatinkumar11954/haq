@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AWARENESS_TEXT } from "@/lib/awareness-text";
-import { simulateRoomRent, simulateWaitingPeriod } from "@/lib/hospital-tools";
+import { simulateRenewalGrace, simulateRoomRent, simulateWaitingPeriod } from "@/lib/hospital-tools";
 import { HOSPITAL_TOOLS_TEXT } from "@/lib/hospital-tools-text";
 import { LANGUAGES } from "@/lib/i18n";
 
@@ -70,6 +70,14 @@ describe("hospital waiting-period calculator", () => {
 
   it("rejects admission before policy start", () => {
     expect(simulateWaitingPeriod("2026-03-10", "2026-03-09", 24)).toBeNull();
+  });
+
+  it("checks renewal grace period on the day before, day of, and day after expiry", () => {
+    expect(simulateRenewalGrace("2025-03-10", "2025-04-08", 30)?.isContinuous).toBe(true);
+    expect(simulateRenewalGrace("2025-03-10", "2025-04-09", 30)?.isContinuous).toBe(true);
+    expect(simulateRenewalGrace("2025-03-10", "2025-04-10", 30)?.isContinuous).toBe(false);
+    expect(simulateRenewalGrace("2025-03-10", "2025-03-25", 15)?.isContinuous).toBe(true);
+    expect(simulateRenewalGrace("2025-03-10", "2025-03-26", 15)?.isContinuous).toBe(false);
   });
 });
 

@@ -35,6 +35,12 @@ export type HospitalToolsText = {
     completeNote: string;
     incompleteNote: (ends: string) => string;
     invalidDates: string;
+    graceTitle: string;
+    dueDate: string;
+    paidDate: string;
+    graceDays: string;
+    graceOk: (graceEnds: string) => string;
+    graceExpired: (graceEnds: string) => string;
   };
   corePanel: {
     title: string;
@@ -89,6 +95,12 @@ export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
       completeNote: "Continuous cover meets or exceeds the policy waiting period (assuming uninterrupted renewals).",
       incompleteNote: (ends) => `Do not submit an invalid dispute unless an accident exception applies. Wait ends on ${ends}.`,
       invalidDates: "Enter valid dates with admission on or after policy start.",
+      graceTitle: "Renewal grace-period check",
+      dueDate: "Renewal due date",
+      paidDate: "Renewal paid date",
+      graceDays: "Policy grace period",
+      graceOk: (graceEnds) => `Paid within grace (ends ${graceEnds}) — waiting-period continuity stays intact.`,
+      graceExpired: (graceEnds) => `Paid after grace ended (${graceEnds}) — insurer may treat cover as broken.`,
     },
     corePanel: {
       title: "Google AI agents & core logic status",
@@ -140,6 +152,12 @@ export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
       completeNote: "बिना रुकावट रिन्यूअल होने पर वेटिंग पीरियड पूरा हो चुका है।",
       incompleteNote: (ends) => `दुर्घटना नियम न हो तो बेवजह अपील न भेजें। वेटिंग पीरियड ${ends} को पूरा होगा।`,
       invalidDates: "सही तारीखें चुनें (भर्ती की तारीख पॉलिसी शुरू होने के बाद हो)।",
+      graceTitle: "रिन्यूअल ग्रेस पीरियड जाँच",
+      dueDate: "रिन्यूअल की आख़िरी तारीख",
+      paidDate: "भुगतान की तारीख",
+      graceDays: "ग्रेस पीरियड",
+      graceOk: (graceEnds) => `ग्रेस पीरियड (${graceEnds} तक) के अंदर भुगतान हुआ — लगातार कवर बना रहता है।`,
+      graceExpired: (graceEnds) => `ग्रेस पीरियड (${graceEnds}) के बाद भुगतान हुआ — कवर में गैप माना जा सकता है।`,
     },
     corePanel: {
       title: "Google AI एजेंट और मुख्य लॉजिक स्थिति",
@@ -191,6 +209,12 @@ export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
       completeNote: "గ్యాప్ లేకుండా రెన్యువల్స్ ఉంటే వెయిటింగ్ పీరియడ్ పూర్తయినట్లే.",
       incompleteNote: (ends) => `యాక్సిడెంట్ మినహాయింపు లేకపోతే అప్పీల్ వేయకండి. వెయిటింగ్ పీరియడ్ ${ends}న పూర్తవుతుంది.`,
       invalidDates: "సరైన తేదీలు ఇవ్వండి (అడ్మిషన్ తేదీ పాలసీ ప్రారంభం తర్వాతే ఉండాలి).",
+      graceTitle: "రెన్యువల్ గ్రేస్ పీరియడ్ చెక్",
+      dueDate: "రెన్యువల్ గడువు తేదీ",
+      paidDate: "చెల్లించిన తేదీ",
+      graceDays: "గ్రేస్ పీరియడ్",
+      graceOk: (graceEnds) => `గ్రేస్ పీరియడ్ (${graceEnds} వరకు) లోపే చెల్లించారు — కవర్ గ్యాప్ లేకుండా కొనసాగుతుంది.`,
+      graceExpired: (graceEnds) => `గ్రేస్ పీరియడ్ (${graceEnds}) తర్వాత చెల్లించారు — కవర్‌లో గ్యాప్ పడినట్లు చూడవచ్చు.`,
     },
     corePanel: {
       title: "Google AI ఏజెంట్లు & ప్రధాన లాజిక్ స్టేటస్",

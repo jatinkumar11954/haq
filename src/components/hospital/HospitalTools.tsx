@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MODELS, PROOF_THRESHOLD } from "@/config/models";
 import { formatDate, formatMoney, formatPercent } from "@/lib/claim-text";
 import type { HospitalCase } from "@/lib/hospital-desk";
-import { simulateRoomRent, simulateWaitingPeriod } from "@/lib/hospital-tools";
+import { simulateRenewalGrace, simulateRoomRent, simulateWaitingPeriod } from "@/lib/hospital-tools";
 import { HOSPITAL_TOOLS_TEXT } from "@/lib/hospital-tools-text";
 import type { Language } from "@/lib/i18n";
 import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
@@ -33,6 +33,9 @@ export function HospitalTools({ language, activeCase }: { language: Language; ac
   const [policyStart, setPolicyStart] = useState("2023-03-10");
   const [admissionDate, setAdmissionDate] = useState("2026-10-04");
   const [requiredMonths, setRequiredMonths] = useState("24");
+  const [renewalDue, setRenewalDue] = useState("2025-03-10");
+  const [renewalPaid, setRenewalPaid] = useState("2025-03-25");
+  const [graceDays, setGraceDays] = useState("30");
 
   const [health, setHealth] = useState<HealthState>({ status: "idle" });
 
@@ -46,6 +49,7 @@ export function HospitalTools({ language, activeCase }: { language: Language; ac
   });
 
   const waitResult = simulateWaitingPeriod(policyStart, admissionDate, Number(requiredMonths));
+  const graceResult = simulateRenewalGrace(renewalDue, renewalPaid, Number(graceDays));
 
   function loadActiveCase() {
     if (!activeCase) return;
@@ -305,6 +309,34 @@ export function HospitalTools({ language, activeCase }: { language: Language; ac
           ) : (
             <p className="hint">{text.waitSim.invalidDates}</p>
           )}
+
+          <details>
+            <summary><span>{text.waitSim.graceTitle}</span></summary>
+            <div className={styles.formStack} style={{ padding: "0.75rem" }}>
+              <label className={styles.field}>
+                <span>{text.waitSim.dueDate}</span>
+                <input type="date" value={renewalDue} onChange={(e) => setRenewalDue(e.target.value)} />
+              </label>
+              <label className={styles.field}>
+                <span>{text.waitSim.paidDate}</span>
+                <input type="date" value={renewalPaid} onChange={(e) => setRenewalPaid(e.target.value)} />
+              </label>
+              <label className={styles.field}>
+                <span>{text.waitSim.graceDays}</span>
+                <select value={graceDays} onChange={(e) => setGraceDays(e.target.value)}>
+                  <option value="15">15</option>
+                  <option value="30">30</option>
+                </select>
+              </label>
+              {graceResult && (
+                <p className={`pill ${graceResult.isContinuous ? "pill-good" : "pill-bad"}`}>
+                  {graceResult.isContinuous
+                    ? text.waitSim.graceOk(formatDate(graceResult.graceEnds, language))
+                    : text.waitSim.graceExpired(formatDate(graceResult.graceEnds, language))}
+                </p>
+              )}
+            </div>
+          </details>
         </article>
 
         {/* Tool 3: Google AI Agents & Live Core Logic Status */}

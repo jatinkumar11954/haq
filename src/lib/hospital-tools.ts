@@ -1,4 +1,4 @@
-import { addMonths, completedMonths, isIsoDate } from "./rules/dates";
+import { addDays, addMonths, completedMonths, isIsoDate, isWithinGracePeriod } from "./rules/dates";
 import { proportion } from "./rules/money";
 
 export type RoomSimInput = {
@@ -92,5 +92,32 @@ export function simulateWaitingPeriod(startIso: string, admissionIso: string, re
     required,
     waitEnds,
     isComplete: completed >= required,
+  };
+}
+
+export type GraceSimResult = {
+  dueDate: string;
+  paidDate: string;
+  graceDays: number;
+  graceEnds: string;
+  isContinuous: boolean;
+  daysAfterDue: number;
+};
+
+/** Checks whether a delayed policy renewal stayed within the policy's grace window (0, 15, or 30 days). */
+export function simulateRenewalGrace(dueIso: string, paidIso: string, graceDays: number): GraceSimResult | null {
+  const grace = Number.isFinite(graceDays) && graceDays >= 0 ? Math.round(graceDays) : -1;
+  if (!isIsoDate(dueIso) || !isIsoDate(paidIso) || grace < 0 || grace > 90) return null;
+  const graceEnds = addDays(dueIso, grace);
+  const dueMs = Date.parse(`${dueIso}T00:00:00Z`);
+  const paidMs = Date.parse(`${paidIso}T00:00:00Z`);
+  const daysAfterDue = Math.max(0, Math.round((paidMs - dueMs) / 86_400_000));
+  return {
+    dueDate: dueIso,
+    paidDate: paidIso,
+    graceDays: grace,
+    graceEnds,
+    isContinuous: isWithinGracePeriod(dueIso, paidIso, grace),
+    daysAfterDue,
   };
 }

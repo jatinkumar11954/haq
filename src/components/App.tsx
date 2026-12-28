@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Language } from "@/lib/i18n";
 import { AddPapers } from "./AddPapers";
 import { Ask } from "./Ask";
+import { ChatHelperDrawer } from "./ChatHelperDrawer";
 import { Home } from "./Home";
 import { Reply } from "./Reply";
 import { Result } from "./Result";
@@ -67,21 +68,43 @@ function CheckedClaim({ claim, result, language }: CheckedClaimProps) {
   const shared = { language, error, onDelete: claim.deleteClaim, onBack: () => goTo("result") };
 
   if (screen === "reply") {
-    return <Reply {...shared} analysis={analysis} reply={claim.reply} isWriting={isWriting} onEdit={claim.editReply} onRetry={claim.writeReply} />;
+    return (
+      <>
+        <Reply {...shared} analysis={analysis} reply={claim.reply} isWriting={isWriting} onEdit={claim.editReply} onRetry={claim.writeReply} />
+        <ChatHelperDrawer
+          language={language}
+          exchanges={claim.exchanges}
+          isSample={claim.sample !== null}
+          isWaiting={isWriting}
+          error={error}
+          onAsk={claim.ask}
+        />
+      </>
+    );
   }
   if (screen === "ask") {
     return <Ask {...shared} exchanges={claim.exchanges} isSample={claim.sample !== null} isWaiting={isWriting} onAsk={claim.ask} />;
   }
   return (
-    <Result
-      language={language}
-      analysis={analysis}
-      seconds={seconds}
-      pages={claim.pages}
-      onAddMore={claim.sample ? claim.leaveSample : () => goTo("add")}
-      onReply={claim.writeReply}
-      onAsk={() => goTo("ask")}
-      onDelete={claim.deleteClaim}
-    />
+    <>
+      <Result
+        language={language}
+        analysis={analysis}
+        seconds={seconds}
+        pages={claim.pages}
+        onAddMore={claim.sample ? claim.leaveSample : () => goTo("add")}
+        onReply={claim.writeReply}
+        onAsk={() => goTo("ask")}
+        onDelete={claim.deleteClaim}
+      />
+      <ChatHelperDrawer
+        language={language}
+        exchanges={claim.exchanges}
+        isSample={claim.sample !== null}
+        isWaiting={isWriting}
+        error={error}
+        onAsk={claim.ask}
+      />
+    </>
   );
 }
