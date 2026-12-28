@@ -545,7 +545,7 @@ export function HospitalDesk() {
           </div>
         )}
 
-        <HospitalTools language={language} />
+        <HospitalTools language={language} activeCase={activeCase} />
       </main>
     </div>
   );

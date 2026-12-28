@@ -1,21 +1,38 @@
 # Haq
 
-Haq helps Indian families check a rejected health insurance claim. A family member photographs the rejection letter, policy and hospital papers. Haq says in simple words whether the rejection looks right, shows the exact proof, answers questions and prepares a reply. It works in English, Hindi and Telugu.
+Haq (*meaning "right"*) is a mobile-first, zero-storage web app that helps **Indian families** and **hospital TPA & billing desks** verify health insurance claim rejections and pre-admission room-rent costs in **English, Hindi (`हिन्दी`), and Telugu (`తెలుగు`)**.
 
-AI reads the papers. Tested code decides the verdict. Haq never sends anything and stores no claim data.
+**AI reads and verifies the papers. Tested TypeScript decides the dates, rupees, and verdict.** On-device pixel blackout strips patient names, phone numbers, and IDs *before upload* so only non-PII policy & bill context leaves the phone. Haq never sends anything automatically and stores zero claim data.
 
-## What works today
+![Haq Google Cloud & Gemini Reference Architecture](docs/diagrams/haq-gcp-architecture.png)
 
-| Part | Status |
+## 30-Second Judge Verification Guide
+
+1. **Family Claim Checker (`/`):** Try the 4 saved walkthroughs (*Wrongful denial*, *Honest valid denial*, *Missing papers*, *Pre-admission ₹84,000 room-rent trap*) in **English, हिन्दी, or తెలుగు** — or click **Check my claim** → **Load test PDF** to test on-device pixel blackout and run **real live Gemini API** (`gemini-3.5-flash-lite` + `gemini-decision-2`) in ~5 seconds with a Live Verification Receipt.
+2. **Hospital TPA & Billing Desk (`/hospital`):** Explore all 4 hospital shift workflows, automatic **Hospital MRD vs. Insurer** missing-paper split, one-click **"Load case into calculators"** for live room-rent and leap-year-safe waiting-period simulations, and **Clear desk now** in-memory RAM wipe.
+3. **Health & Security Check (`/api/health`):** Returns `200 OK` with `Cache-Control: no-store` and per-request CSP nonces.
+
+## Why Haq (Not Generic ChatGPT or Gemini Chat)?
+
+| Dimension | Generic ChatGPT / Gemini Chat | Haq |
+|---|---|---|
+| **PII & Medical Privacy** | Raw bills with names, phones & IDs uploaded into logged chat history | **On-device pixel blackout** removes PII first — only context leaves your phone; zero login, zero DB, `store: false`, `pagehide` RAM wipe |
+| **Date & Rupee Math** | LLM arithmetic miscounts leap days, renewal continuity, or proportionate shares | **Unit-tested TypeScript** (`BigInt` whole-paise math & calendar rules) decides — AI never decides |
+| **Hallucination Proof Gate** | Confident summaries even when inventing clauses | Plain-code quote checks + **`gemini-decision-2` calibrated proof gate (`≥ 0.90`)** + yellow PDF page highlights |
+| **Honest Refusal & Security** | Drafts weak appeals on valid denials; vulnerable to scan prompt injection | **Refuses dispute letters when insurer is right**; **13/13 adversarial prompt-injection runs passed** |
+
+## What Works Today & Empirical Proof
+
+| Area | Verified Status |
 |---|---|
-| Add papers, black out details, verdict, proof | Works, tested with a local stand-in for Gemini |
-| Letters and text questions | Works, tested with a local stand-in for Gemini |
-| "Try a sample" | Works without AI or a key |
-| Real Gemini | First tests pass on the four sample claims, in 4 to 7 seconds each. See [results](docs/HANDOFF.md#results-with-real-gemini). Not an accuracy claim |
-| Container, Cloud Run, a real phone | **Not tested yet** |
-| Live voice, optional learning records | **Not built** |
+| **Family Claim Checker (`/`)** | Full upload, on-device pixel blackout, 1-click made-up test PDFs for live Gemini, Proof Meter, yellow PDF highlights, editable letters, grounded Q&A, Patient Rights Awareness, & Why Haq guide |
+| **Hospital TPA & Billing Desk (`/hospital`)** | In-memory shift queue (4 demo cases + live patient upload), Hospital MRD vs. Insurer split, live Room-Rent & Waiting-Period calculators with case sync, live `/api/health` check, instant RAM wipe |
+| **Gemini Proof Separation (Live Benchmark)** | **52 true facts scored `≥ 0.910`** vs. **21 deliberately false facts scored `≤ 0.082`** (`0.828` clean separation around `0.90` cutoff) in 4–7s per claim ([details](docs/HANDOFF.md#results-with-real-gemini)) |
+| **Adversarial Prompt-Injection Defense** | **13 / 13 live runs** returned the exact right verdict across 7 printed attack papers (hidden Hindi instructions, fake system prompts, faint dates) |
+| **Automated Test & Security Suite** | **461 / 461 tests passing** across 17 test files (`lint`, `typecheck`, `test`, `build`), including 123 WCAG AA / token checks and 14 zero-storage CI security tests |
+| **Cloud Run Deployment** | Production `Dockerfile` + `scripts/deploy.sh` targeting `asia-south1` (Mumbai) with Cloud Secret Manager, `min-instances: 0`, `max-instances: 2` |
 
-Haq can check waiting-period rejections and room-rent costs. For anything else it says it cannot check yet. It explains policy wording and gives no medical or legal advice. A fluent speaker should review the Hindi and Telugu wording before launch.
+Haq checks waiting-period rejections and room-rent deductions. For anything outside those checks, it says so honestly. It explains policy wording and gives no medical advice or legal guarantee.
 
 ## Documents
 

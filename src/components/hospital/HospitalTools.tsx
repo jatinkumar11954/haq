@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { MODELS, PROOF_THRESHOLD } from "@/config/models";
 import { formatDate, formatMoney, formatPercent } from "@/lib/claim-text";
+import type { HospitalCase } from "@/lib/hospital-desk";
 import { simulateRoomRent, simulateWaitingPeriod } from "@/lib/hospital-tools";
 import { HOSPITAL_TOOLS_TEXT } from "@/lib/hospital-tools-text";
 import type { Language } from "@/lib/i18n";
+import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 import styles from "./HospitalTools.module.css";
 
 type HealthState =
@@ -14,8 +16,10 @@ type HealthState =
   | { status: "ok"; ms: number }
   | { status: "fail" };
 
-export function HospitalTools({ language }: { language: Language }) {
+export function HospitalTools({ language, activeCase }: { language: Language; activeCase?: HospitalCase | null }) {
   const text = HOSPITAL_TOOLS_TEXT[language];
+  const extras = LIVE_EXTRAS_TEXT[language];
+  const [syncedToken, setSyncedToken] = useState<string | null>(null);
 
   // Room-rent simulator defaults to Case 4 numbers so coordinators can tweak them live.
   const [sumInsured, setSumInsured] = useState("500000");
@@ -43,6 +47,48 @@ export function HospitalTools({ language }: { language: Language }) {
 
   const waitResult = simulateWaitingPeriod(policyStart, admissionDate, Number(requiredMonths));
 
+  function loadActiveCase() {
+    if (!activeCase) return;
+    const { facts } = activeCase.analysis;
+    if (facts.policyStart.state === "PROVEN" && facts.policyStart.value) {
+      setPolicyStart(facts.policyStart.value);
+    }
+    if (facts.admissionDate.state === "PROVEN" && facts.admissionDate.value) {
+      setAdmissionDate(facts.admissionDate.value);
+    }
+    if (facts.requiredMonths.state === "PROVEN" && facts.requiredMonths.value) {
+      setRequiredMonths(facts.requiredMonths.value);
+    }
+    if (facts.sumInsured.state === "PROVEN" && facts.sumInsured.value) {
+      const si = Math.round(Number(facts.sumInsured.value));
+      if (si > 0) setSumInsured(String(si));
+    }
+    if (facts.roomLimit.state === "PROVEN" && facts.roomLimit.value) {
+      const pct = Number(facts.roomLimit.value.replace("%", "").trim());
+      if (Number.isFinite(pct) && pct > 0 && pct <= 100) setLimitPercent(String(pct));
+    }
+    if (facts.roomRent.state === "PROVEN" && facts.roomRent.value) {
+      const rent = Math.round(Number(facts.roomRent.value));
+      if (rent > 0) setRoomRent(String(rent));
+    }
+    if (facts.stayDays.state === "PROVEN" && facts.stayDays.value) {
+      setStayDays(facts.stayDays.value);
+    }
+    if (facts.billLines.length > 0) {
+      const reduced = facts.billLines
+        .filter((l) => l.state === "PROVEN" && l.kind === "reduced" && l.value)
+        .reduce((sum, l) => sum + Number(l.value), 0);
+      const exempt = facts.billLines
+        .filter((l) => l.state === "PROVEN" && l.kind === "not_reduced" && l.value)
+        .reduce((sum, l) => sum + Number(l.value), 0);
+      if (reduced > 0) setReducedCharges(String(Math.round(reduced)));
+      if (exempt >= 0 && facts.billLines.some((l) => l.state === "PROVEN" && l.kind === "not_reduced")) {
+        setExemptCharges(String(Math.round(exempt)));
+      }
+    }
+    setSyncedToken(activeCase.token);
+  }
+
   async function pingHealth() {
     setHealth({ status: "checking" });
     const started = performance.now();
@@ -63,8 +109,22 @@ export function HospitalTools({ language }: { language: Language }) {
   return (
     <section className={styles.wrap} aria-labelledby="hospital-tools-heading">
       <div className={styles.head}>
-        <h2 id="hospital-tools-heading">{text.sectionTitle}</h2>
-        <p className={styles.subtitle}>{text.sectionSubtitle}</p>
+        <div className={styles.headRow}>
+          <div>
+            <h2 id="hospital-tools-heading">{text.sectionTitle}</h2>
+            <p className={styles.subtitle}>{text.sectionSubtitle}</p>
+          </div>
+          {activeCase && (
+            <button type="button" className="small" onClick={loadActiveCase}>
+              {extras.loadCaseIntoCalc(activeCase.token)}
+            </button>
+          )}
+        </div>
+        {syncedToken && (
+          <p role="status" className={styles.syncNotice}>
+            {extras.loadedCaseNote(syncedToken)}
+          </p>
+        )}
       </div>
 
       <div className={styles.grid}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { MODELS } from "@/config/models";
 import { VERDICT_TONES } from "@/config/theme";
 import { CLAIM_TEXT } from "@/lib/claim-text";
 import type { ClaimPage } from "@/lib/client/pages";
@@ -7,6 +8,7 @@ import { explain } from "@/lib/explain";
 import { COST_FACTS, WAITING_FACTS, type Analysis, type FactName } from "@/lib/facts";
 import type { Language } from "@/lib/i18n";
 import { planReply } from "@/lib/rules/reply";
+import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 import { CostTable } from "./CostTable";
 import { FlowSteps } from "./FlowSteps";
 import { NeededPapers } from "./NeededPapers";
@@ -74,6 +76,13 @@ export function Result({ language, analysis, seconds, pages, onAddMore, onReply,
       </section>
 
       <ProofMeter checked={analysis} text={text} language={language} isSample={seconds === null} />
+
+      {seconds !== null && (
+        <aside className="live-receipt" aria-label={LIVE_EXTRAS_TEXT[language].receiptTitle}>
+          <strong>{LIVE_EXTRAS_TEXT[language].receiptTitle}</strong>
+          <span translate="no">{LIVE_EXTRAS_TEXT[language].receiptMeta(MODELS.read, MODELS.proof, seconds)}</span>
+        </aside>
+      )}
 
       <div className="actions two-up">
         {replyKind !== "NONE" && (

@@ -286,6 +286,37 @@ details .card {
 .verdict p { max-width: 62ch; }
 .verdict p:last-child { margin-bottom: 0; }
 
+.test-papers {
+  margin: 0.75rem 0 1.1rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-subtle);
+}
+.test-papers-title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: var(--size-small);
+}
+.test-papers .hint { margin: 0 0 0.7rem; }
+
+.live-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-divider);
+  border-left: 4px solid var(--color-good);
+  border-radius: var(--radius-control);
+  background: var(--color-good-soft);
+  color: var(--color-text);
+  font-size: var(--size-small);
+}
+.live-receipt strong { color: var(--color-good); }
+
 .proof-grid {
   display: grid;
   gap: 1rem;

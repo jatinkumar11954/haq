@@ -7,6 +7,7 @@ import type { CheckStep } from "@/lib/client/check-claim";
 import { fileToPages, newPage, PageError, releasePages, type ClaimPage } from "@/lib/client/pages";
 import type { ErrorCode } from "@/lib/facts";
 import type { Language } from "@/lib/i18n";
+import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 import { Blackout } from "./Blackout";
 import { FlowSteps } from "./FlowSteps";
 import { ScreenTop } from "./ScreenTop";
@@ -27,11 +28,35 @@ type Props = {
 
 export function AddPapers({ language, pages, onPages, consent, onConsent, step, error, onCheck, onDelete }: Props) {
   const text = CLAIM_TEXT[language];
+  const extras = LIVE_EXTRAS_TEXT[language];
   const [preparing, setPreparing] = useState(false);
+  const [loadingSamplePdf, setLoadingSamplePdf] = useState(false);
   const [fileError, setFileError] = useState<ErrorCode | null>(null);
   const [hiding, setHiding] = useState<ClaimPage | null>(null);
-  const busy = preparing || step !== null;
+  const busy = preparing || loadingSamplePdf || step !== null;
   const problem = fileError ?? error;
+
+  async function loadTestPdf(filename: "Case_1_wrong_rejection.pdf" | "Case_4_room_rent_check.pdf") {
+    setLoadingSamplePdf(true);
+    setFileError(null);
+    const added: ClaimPage[] = [];
+    try {
+      const response = await fetch(`/test-papers/${filename}`, { cache: "no-store" });
+      if (!response.ok) throw new PageError("BAD_FILE");
+      const blob = await response.blob();
+      const file = new File([blob], filename, { type: "application/pdf" });
+      added.push(...(await fileToPages(file, MAX_PAGES)));
+      const isKept = onPages((current) => {
+        releasePages(current);
+        return added;
+      });
+      if (!isKept) releasePages(added);
+    } catch (reason) {
+      releasePages(added);
+      setFileError(reason instanceof PageError ? reason.code : "BAD_FILE");
+    }
+    setLoadingSamplePdf(false);
+  }
 
   /** Adds pages at the end, or puts them in place of a retaken page. */
   async function pick(event: ChangeEvent<HTMLInputElement>, replace?: ClaimPage) {
@@ -104,6 +129,29 @@ export function AddPapers({ language, pages, onPages, consent, onConsent, step, 
         </label>
       </div>
       <p className="hint">{text.fileHelp}</p>
+
+      <section className="test-papers" aria-label={extras.testBoxTitle}>
+        <p className="test-papers-title">{extras.testBoxTitle}</p>
+        <p className="hint">{extras.testBoxHint}</p>
+        <div className="page-actions">
+          <button
+            type="button"
+            className="small"
+            disabled={busy}
+            onClick={() => void loadTestPdf("Case_1_wrong_rejection.pdf")}
+          >
+            {loadingSamplePdf ? extras.loadingPdf : extras.loadWrongPdf}
+          </button>
+          <button
+            type="button"
+            className="small"
+            disabled={busy}
+            onClick={() => void loadTestPdf("Case_4_room_rent_check.pdf")}
+          >
+            {loadingSamplePdf ? extras.loadingPdf : extras.loadRoomPdf}
+          </button>
+        </div>
+      </section>
 
       <ol className="pages">
         {pages.map((page, index) => (
