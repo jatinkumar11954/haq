@@ -274,3 +274,7 @@ Before presenting:
 - If the internet fails, use screenshots. The sample needs the internet to open.
 - Do not say voice is working, or give accuracy or speed, until you have tested them.
 - The 3.26 crore and 8 percent figures are for FY 2024-25, from [Insurance Business](https://www.insurancebusinessmag.com/asia/news/life-insurance/irdai-cannot-explain-why-health-insurance-claims-go-unpaid-583814.aspx), which quotes the regulator's annual report.
+
+## License
+
+Copyright (c) 2026 Jatin Kumar. **All Rights Reserved.** See [LICENSE](LICENSE) — source code is publicly viewable solely for Kaggle Gemini 4 Sprints hackathon judging and evaluation. Commercial use or redistribution requires written permission.
