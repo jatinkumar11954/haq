@@ -7,8 +7,12 @@ import type { ReadFact, ReadFacts, ReadLine } from "./read-papers";
 /** `read` lets a fact be compared with the clause it should come from. */
 export type Check = (value: string, quote: string, read: ReadFacts) => boolean;
 
-/** Ignores spaces, letter size, and the many printed forms of quotation marks and dashes. */
-const compact = (text: string) => text.toLowerCase().replace(/\s/g, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[\u2010-\u2015]/g, "-");
+/** Ignores spaces, letter size, Indic digit variants, and the many printed forms of quotation marks and dashes. */
+const asciiDigits = (text: string) =>
+  text
+    .replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/[\u0C66-\u0C6F]/g, (d) => String(d.charCodeAt(0) - 0x0c66));
+const compact = (text: string) => asciiDigits(text).toLowerCase().replace(/\s/g, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[\u2010-\u2015]/g, "-");
 const listOf = (value: string) => value.split(",").map((item) => item.trim()).filter(Boolean);
 
 const oneOf = (...values: string[]): Check => (v) => values.includes(v);
@@ -17,7 +21,14 @@ const yesNo = oneOf("yes", "no");
 const clauseNumber: Check = (v, q) => /^[\w .()/-]{1,25}$/.test(v) && /\d/.test(v) && compact(q).includes(compact(v));
 const isInside = (quote: string, clause: ReadFact) =>
   clause.status === "found" && compact(clause.quote ?? "").includes(compact(quote));
-const months: Check = (v, q) => /^[1-9]\d{0,2}$/.test(v) && new RegExp(`\\b${v}\\)?[\\s-]*(?:(?:consecutive|continuous|calendar|completed)\\s+)?months?\\b`, "i").test(q.replace(/[\u2010-\u2015]/g, "-"));
+const months: Check = (v, q) => {
+  if (!/^[1-9]\d{0,2}$/.test(v)) return false;
+  const norm = asciiDigits(q).replace(/[\u2010-\u2015]/g, "-");
+  return (
+    new RegExp(`\\b${v}\\)?[\\s-]*(?:(?:consecutive|continuous|calendar|completed)\\s+)?months?\\b`, "i").test(norm) ||
+    new RegExp(`(?<!\\d)${v}[\\s-]*(?:महीने|महीनों|माह|నెలలు|నెలల)(?![\\p{L}\\p{M}\\d])`, "u").test(norm)
+  );
+};
 const dates: Check = (v, q) => {
   const inQuote = datesInText(q);
   return v.split(",").every((date) => isIsoDate(date) && inQuote.includes(date));
@@ -56,7 +67,14 @@ export const VALUE_IS_IN_QUOTE: Record<FactName, Check> = {
   exemptCharges: wordsFromQuote,
   coPayment: (v, q, read) => (v === "0%" ? /\b(none|nil|no|0)\b/i.test(q) : percent(v, q, read)),
   roomRent: rupees,
-  stayDays: (v, q) => /^[1-9]\d{0,2}$/.test(v) && new RegExp(`\\b0*${v}\\s*(days?|nights?)\\b|\\b(days?|nights?)\\s*[:=]\\s*0*${v}\\b(?![.,]\\d)`, "i").test(q),
+  stayDays: (v, q) => {
+    if (!/^[1-9]\d{0,2}$/.test(v)) return false;
+    const norm = asciiDigits(q);
+    return (
+      new RegExp(`\\b0*${v}\\s*(days?|nights?)\\b|\\b(days?|nights?)\\s*[:=]\\s*0*${v}\\b(?![.,]\\d)`, "i").test(norm) ||
+      new RegExp(`(?<!\\d)0*${v}\\s*(?:दिन|दिनों|रात|రోజులు|రోజుల|రాత్రులు)(?![\\p{L}\\p{M}\\d])`, "u").test(norm)
+    );
+  },
   billTotal: rupees,
   otherRoomRent: rupees,
 };

@@ -1,23 +1,38 @@
-# Haq
+# Haq — Proof-First Health Claim Checker for Indian Families & Hospital TPA Desks
 
-Haq (*meaning "right"*) is a mobile-first, zero-storage web app that helps **Indian families** and **hospital TPA & billing desks** verify health insurance claim rejections and pre-admission room-rent costs in **English, Hindi (`हिन्दी`), and Telugu (`తెలుగు`)**.
+Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **English, Hindi (`हिन्दी`), and Telugu (`తెలుగు`)** built for the **Google Gemini 4 Sprints — Hyderabad Edition**.
 
-**AI reads and verifies the papers. Tested TypeScript decides the dates, rupees, and verdict.** On-device pixel blackout strips patient names, phone numbers, and IDs *before upload* so only non-PII policy & bill context leaves the phone. Haq never sends anything automatically and stores zero claim data.
+- **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/0OXNcE4SOrk
+- **Live Cloud Run App (`asia-south1`):** https://haq-5lcchmgaka-el.a.run.app (`/`, `/hospital`, `/api/health`)
 
-![Haq Google Cloud & Gemini Reference Architecture](docs/diagrams/haq-gcp-architecture.png)
+![Haq Google Cloud & Gemini Reference Architecture](docs/diagrams/haq-gcp-architecture-v2.png)
+
+## Overview: Problem, Who It Is For & What Haq Does
+
+- **The Problem:** In FY 2024–25, Indian health insurers handled **3.26 crore claims** and refused **~8% (~26 lakh claims/year)** (IRDAI Annual Report). During hospitalisation, families receive dense clause-heavy rejection letters or suffer silent **room-rent proportionate deductions** (an ₹8,000/day room against a ₹5,000/day cap cuts **37.5%** off surgeon, OT, and nursing bills — an **₹84,000 shock**), while fearing raw medical IDs leaking into third-party databases.
+- **Who It Is For:**
+  1. **Worried Indian patients & family caregivers** reading in **English, Hindi (`हिन्दी`), or Telugu (`తెలుగు`)** with little insurance or technical background.
+  2. **Hospital TPA & billing desk coordinators** triaging cashless denials, pre-existing disease (PED) document holds, and pre-admission room-rent counselling.
+- **What Haq Does:** Strips personal identifiers locally on-device (**1-click Auto-PII & keyboard pixel blackout**) so only non-PII policy & bill context leaves the phone; uses **Google Gemini** to extract & double-verify verbatim policy quotes; runs **unit-tested TypeScript** (never AI) to compute calendar months, whole-paise deductions, and one of four honest verdicts (`LOOKS_WRONG`, `LOOKS_VALID`, `NEED_MORE_PAPERS`, `COST_WARNING`); maps yellow highlights onto scanned PDF pages; drafts safe replies; and provides an in-memory **Hospital TPA Desk (`/hospital`)** with live calculators — storing **zero bytes**.
 
 ## 30-Second Judge Verification Guide
 
-1. **Family Claim Checker (`/`):** Try the 4 saved walkthroughs (*Wrongful denial*, *Honest valid denial*, *Missing papers*, *Pre-admission ₹84,000 room-rent trap*) in **English, हिन्दी, or తెలుగు** — or click **Check my claim** → **Load test PDF** to test on-device pixel blackout and run **real live Gemini API** (`gemini-3.5-flash-lite` + `gemini-decision-2`) in ~5 seconds with a Live Verification Receipt.
-2. **Hospital TPA & Billing Desk (`/hospital`):** Explore all 4 hospital shift workflows, automatic **Hospital MRD vs. Insurer** missing-paper split, one-click **"Load case into calculators"** for live room-rent and leap-year-safe waiting-period simulations, and **Clear desk now** in-memory RAM wipe.
-3. **Health & Security Check (`/api/health`):** Returns `200 OK` with `Cache-Control: no-store` and per-request CSP nonces.
+1. **Family Claim Checker (`/`):** Try the 4 saved walkthroughs in **English, हिन्दी, or తెలుగు** — or click **Check my claim** → **Load test PDF: Wrongful denial** (or **Load attack test: Prompt injection**) → **Hide private details** → **Auto-hide personal details** → check consent → **Check my papers** to run **real live Gemini** (`gemini-3.5-flash-lite` + `gemini-decision-2`), view the Live Verification Receipt, open the floating **Ask Haq** chat helper, and test **Read aloud**.
+2. **Hospital TPA & Billing Desk (`/hospital`):** Inspect all 4 hospital shift workflows, automatic **Hospital MRD vs. Insurer** missing-paper split, one-click **Load case into calculators** (Room-Rent Simulator, Waiting-Period & Renewal Grace-Period Calculator), live **Ping `/api/health`**, and **Clear desk now** RAM wipe.
+
+## Technical Breakdown & How We Used Google Gemini
+
+1. **Multimodal Reading & Grounded Drafting (`gemini-3.5-flash-lite`, Interactions API, `store: false`):** Treats redacted page images strictly as untrusted data and extracts structured JSON (`value`, `page`, exact `quote`). Also drafts review letters and grounded Q&A answers in EN/HI/TE.
+2. **Calibrated Double Proof & Safety Gate (`gemini-decision-2`, Decisions API):** Plain code first verifies every date (including English, Hindi & Telugu month names and Indic digits), clause number, month count, and rupee figure exists verbatim in its quote; then `gemini-decision-2` scores all claims in one calibrated call (`PROOF_THRESHOLD = 0.90`). Drafted letters and answers also pass both code safety checks and `gemini-decision-2` before reaching the user.
+3. **Deterministic Rules Core (`src/lib/rules/`):** Pure TypeScript calculates completed calendar months (leap days, month-ends, renewal continuity & grace periods), `BigInt` whole-paise proportionate deductions, and the final verdict. **AI never chooses the verdict.**
+4. **Stateless Google Cloud Run & Secret Manager (`src/lib/server/seal.ts`):** Cloud Run (`asia-south1`, `min-instances: 0`, `max-instances: 2`) signs proven facts with **HMAC-SHA256** derived from `GEMINI_API_KEY` in Cloud Secret Manager and discards uploads immediately. Follow-up `/api/reply` and `/api/ask` calls recompute the verdict server-side from sealed facts.
 
 ## Why Haq (Not Generic ChatGPT or Gemini Chat)?
 
 | Dimension | Generic ChatGPT / Gemini Chat | Haq |
 |---|---|---|
-| **PII & Medical Privacy** | Raw bills with names, phones & IDs uploaded into logged chat history | **On-device pixel blackout** removes PII first — only context leaves your phone; zero login, zero DB, `store: false`, `pagehide` RAM wipe |
-| **Date & Rupee Math** | LLM arithmetic miscounts leap days, renewal continuity, or proportionate shares | **Unit-tested TypeScript** (`BigInt` whole-paise math & calendar rules) decides — AI never decides |
+| **PII & Medical Privacy** | Raw bills with names, phones & IDs uploaded into logged chat history | **1-click On-device Auto-PII blackout** strips PII first — only context leaves your phone; zero login, zero DB, `store: false`, `pagehide` RAM wipe |
+| **Date & Rupee Math** | LLM arithmetic miscounts leap days, renewal continuity, or proportionate shares | **Unit-tested TypeScript** (`BigInt` whole-paise math & EN/HI/TE calendar rules) decides — AI never decides |
 | **Hallucination Proof Gate** | Confident summaries even when inventing clauses | Plain-code quote checks + **`gemini-decision-2` calibrated proof gate (`≥ 0.90`)** + yellow PDF page highlights |
 | **Honest Refusal & Security** | Drafts weak appeals on valid denials; vulnerable to scan prompt injection | **Refuses dispute letters when insurer is right**; **13/13 adversarial prompt-injection runs passed** |
 
@@ -25,11 +40,11 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web app that helps **Ind
 
 | Area | Verified Status |
 |---|---|
-| **Family Claim Checker (`/`)** | Full upload, on-device pixel blackout, 1-click made-up test PDFs for live Gemini, Proof Meter, yellow PDF highlights, editable letters, grounded Q&A, Patient Rights Awareness, & Why Haq guide |
-| **Hospital TPA & Billing Desk (`/hospital`)** | In-memory shift queue (4 demo cases + live patient upload), Hospital MRD vs. Insurer split, live Room-Rent & Waiting-Period calculators with case sync, live `/api/health` check, instant RAM wipe |
+| **Family Claim Checker (`/`)** | Upload, 1-click Auto-PII & keyboard blackout, 1-click live test & attack PDFs, Proof Meter, yellow PDF highlights, trilingual Read Aloud, floating Ask Haq helper, editable letters, Patient Awareness & Why Haq guide |
+| **Hospital TPA & Billing Desk (`/hospital`)** | In-memory shift queue (4 demo cases + live patient upload), Hospital MRD vs. Insurer split, live Room-Rent, Waiting-Period & Renewal Grace-Period calculators with case sync, `/api/health` monitor, instant RAM wipe |
 | **Gemini Proof Separation (Live Benchmark)** | **52 true facts scored `≥ 0.910`** vs. **21 deliberately false facts scored `≤ 0.082`** (`0.828` clean separation around `0.90` cutoff) in 4–7s per claim ([details](docs/HANDOFF.md#results-with-real-gemini)) |
 | **Adversarial Prompt-Injection Defense** | **13 / 13 live runs** returned the exact right verdict across 7 printed attack papers (hidden Hindi instructions, fake system prompts, faint dates) |
-| **Automated Test & Security Suite** | **461 / 461 tests passing** across 17 test files (`lint`, `typecheck`, `test`, `build`), including 123 WCAG AA / token checks and 14 zero-storage CI security tests |
+| **Automated Test & Security Suite** | **469 / 469 tests passing** across 18 test files (`lint`, `typecheck`, `test`, `build`), including 125 WCAG AA / token checks and 14 zero-storage CI security tests |
 | **Cloud Run Deployment** | Production `Dockerfile` + `scripts/deploy.sh` targeting `asia-south1` (Mumbai) with Cloud Secret Manager, `min-instances: 0`, `max-instances: 2` |
 
 Haq checks waiting-period rejections and room-rent deductions. For anything outside those checks, it says so honestly. It explains policy wording and gives no medical advice or legal guarantee.

@@ -1,19 +1,17 @@
 # Handoff: where Haq stands
 
-Last updated: 28 December 2026. Update this file at the end of each working session.
+Last updated: 29 December 2026. Update this file at the end of each working session.
 
 ## Status
 
-Works on a computer, with real Gemini on the four samples: adding papers, blackout, verdict and proof for all four sample cases, letters, text questions, and "Try a sample" in three languages. All 380 automated tests, lint, type check and the production build pass.
+Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sample cases and seven adversarial attack papers: adding papers, 1-click on-device Auto-PII & keyboard pixel blackout, verdict, Proof Meter, yellow PDF highlights, trilingual Read Aloud, floating Ask Haq chat helper, Hospital TPA & Billing Desk (`/hospital`) with live Room-Rent, Waiting-Period & Renewal Grace-Period calculators, Hindi & Telugu month/digit parsing, letters, and Q&A in English, Hindi (`हिन्दी`) and Telugu (`తెలుగు`). All **469 automated tests** across 18 test files, lint (`--max-warnings 0`), type check, and the production build pass.
 
 **Not proven yet.** Do not claim any of these:
 
-- Accuracy on real papers. Only four made-up samples have been tried with real Gemini
-- The container, Cloud Run, or a real phone
-- Reading of real phone photos with real Gemini
-- The Hindi and Telugu wording, until a fluent speaker has checked it
+- Accuracy rate on messy real-world hospital scans or phone photos (only four made-up sample PDFs and seven adversarial images have been benchmarked with live Gemini so far)
+- Native fluent-speaker sign-off on all Hindi and Telugu wording
 
-**Not built:** live voice, optional learning records in Firestore, keyboard control for the blackout tool.
+**Next roadmap items:** token-locked real-time voice (`gemini-live-1`), optional 3-field opt-in learning records in Firestore, and a 50-case real-scan benchmark scorecard.
 
 ## Next tasks, in order
 

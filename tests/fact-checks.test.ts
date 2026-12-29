@@ -17,9 +17,13 @@ describe("tidyValue", () => {
 });
 
 describe("numbers beside their unit", () => {
-  it("accepts common printed forms", () => {
-    for (const quote of ["48 months", "forty-eight (48) months", "48 consecutive months", "48–month"]) expect(months("48", quote), quote).toBe(true);
-    for (const quote of ["3 days", "03 days", "No. of days: 3", "3 nights"]) expect(stayDays("3", quote), quote).toBe(true);
+  it("accepts common printed forms in English, Hindi, and Telugu", () => {
+    for (const quote of ["48 months", "forty-eight (48) months", "48 consecutive months", "48–month", "48 महीने", "४८ माह", "48 నెలలు", "౪౮ నెలల"]) {
+      expect(months("48", quote), quote).toBe(true);
+    }
+    for (const quote of ["3 days", "03 days", "No. of days: 3", "3 nights", "3 दिन", "३ रात", "3 రోజులు", "౩ రాత్రులు"]) {
+      expect(stayDays("3", quote), quote).toBe(true);
+    }
   });
 
   it("refuses another number", () => {

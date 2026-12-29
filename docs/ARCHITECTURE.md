@@ -1,35 +1,38 @@
 # Haq: architecture and flows
 
-These diagrams show the code as it is today. Dashed parts are planned and not built. Nothing is deployed yet, and real Gemini has not been tested.
+Haq separates **AI reading & quote verification** from **deterministic TypeScript judgement** across three strict zero-storage security zones so AI can never hallucinate a date, rupee deduction, or verdict.
 
-To edit them, open [haq-architecture.drawio](diagrams/haq-architecture.drawio) in draw.io. It has one page for each picture. Export the pages again after a change.
+## 0. Google Cloud & Gemini Reference Architecture
 
-## 1. System architecture
+![Haq Google Cloud & Gemini Reference Architecture](diagrams/haq-gcp-architecture-v2.png)
+
+## 1. Detailed Component Architecture
 
 ![Page images go from the family's phone to one stateless server, which asks Gemini to read and prove facts. Tested code decides the verdict.](diagrams/1-architecture.png)
 
-## 2. What the family does
+## 2. Family & Hospital TPA Desk Flow
 
-![The family adds papers, hides private details and agrees. Haq gives one of four verdicts, each with its own next step.](diagrams/2-user-flow.png)
+![The family or hospital TPA coordinator adds papers, hides private details on-device, and agrees. Haq gives one of four verdicts, each with its own next step.](diagrams/2-user-flow.png)
 
-## 3. How a verdict is decided
+## 3. How a Verdict Is Decided
 
-AI reads. Code decides. If any key fact fails, the answer is "we need more papers".
+AI reads. Code decides. If any key fact fails either code verification or `gemini-decision-2` calibrated proof scoring (`≥ 0.90`), the answer defaults safely to `NEED_MORE_PAPERS`.
 
 ![Each fact must pass a code check and an AI proof check before the rules may use it.](diagrams/3-verdict.png)
 
-## 4. One check, step by step
+## 4. Stateless Request Lifecycle (Zero Database)
 
-![The browser sends page images once. Later requests send only facts that the server has sealed.](diagrams/4-one-check.png)
+![The browser sends redacted page images once. Follow-up letter and Q&A requests send only HMAC-SHA256-sealed facts.](diagrams/4-one-check.png)
 
-## Where each part lives
+## Where Each Part Lives
 
 | Part | Code |
 |---|---|
-| Screens and claim memory | `src/components`, mainly `useClaim.ts` |
-| Page images, blackout, highlights | `src/lib/client`, `src/components/Blackout.tsx` |
-| Dates, money, verdict, reply type | `src/lib/rules` |
-| Reading, proof, writing, limits, seal | `src/lib/server` |
-| Model names and proof threshold | `src/config/models.ts` |
-| Limits | `src/config/limits.ts` |
-| Sample demo | `src/lib/demo` |
+| Family screens, floating Ask Haq helper & tab RAM state | `src/components/`, mainly `useClaim.ts`, `ChatHelperDrawer.tsx`, `ReadAloud.tsx` |
+| Hospital TPA & Billing Desk + live simulators | `src/app/hospital/page.tsx`, `src/components/hospital/`, `src/lib/hospital-desk.ts`, `src/lib/hospital-tools.ts` |
+| On-device PDF rasterisation, Auto-PII detector, blackout & highlights | `src/lib/client/pages.ts`, `src/lib/client/pii-detect.ts`, `src/lib/client/highlight.ts`, `src/components/Blackout.tsx` |
+| Deterministic dates (EN/HI/TE), whole-paise money, verdict & reply rules | `src/lib/rules/` |
+| Gemini reading (`gemini-3.5-flash-lite`), proof (`gemini-decision-2`), writing gate, rate/spend limits & HMAC seal | `src/lib/server/` |
+| Single source of truth for model names, proof threshold & timeouts | `src/config/models.ts` |
+| Design tokens & WCAG AA accessible palette | `src/config/theme.ts` |
+| Saved sample walkthroughs (clearly marked *Not live AI*) | `src/lib/demo/` |
