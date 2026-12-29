@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TextItem } from "@/lib/client/highlight";
-import { detectPiiBoxes, isProtectedClaimText } from "@/lib/client/pii-detect";
+import { detectPiiBoxes, isProtectedClaimText, personalDetailBoxes } from "@/lib/client/pii-detect";
 
 const item = (text: string, x: number, y: number, width = 0.2, height = 0.02): TextItem => ({
   text,
@@ -65,5 +65,23 @@ describe("on-device PII blackout detector", () => {
     ];
 
     expect(detectPiiBoxes(items)).toEqual([]);
+  });
+});
+
+describe("personalDetailBoxes", () => {
+  it("covers the whole name with a margin, and leaves the date alone", () => {
+    const items: TextItem[] = [
+      { text: "Date", x: 0.1, y: 0.1, width: 0.1, height: 0.02 },
+      { text: "5 October 2026", x: 0.35, y: 0.1, width: 0.2, height: 0.02 },
+      { text: "Policyholder", x: 0.1, y: 0.18, width: 0.15, height: 0.02 },
+      { text: "Meera Sample", x: 0.35, y: 0.18, width: 0.2, height: 0.02 },
+    ];
+    const boxes = personalDetailBoxes(items, 1000, 1400);
+    expect(boxes).toHaveLength(1);
+    const [box] = boxes;
+    expect(box.x).toBeLessThan(350);
+    expect(box.x + box.width).toBeGreaterThan(550);
+    expect(box.y).toBeLessThan(252);
+    expect(box.y + box.height).toBeGreaterThan(280);
   });
 });

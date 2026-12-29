@@ -14,10 +14,11 @@ import {
   type HospitalCase,
 } from "@/lib/hospital-desk";
 import { HOSPITAL_TEXT } from "@/lib/hospital-text";
-import type { Language } from "@/lib/i18n";
+import { HOME_TEXT, type Language } from "@/lib/i18n";
 import { planReply } from "@/lib/rules/reply";
 import { CostTable } from "@/components/CostTable";
 import { NeededPapers } from "@/components/NeededPapers";
+import { hasMonths, MonthBars } from "@/components/MonthBars";
 import { Proof } from "@/components/Proof";
 import { ProofMeter } from "@/components/ProofMeter";
 import styles from "./HospitalDesk.module.css";
@@ -230,6 +231,7 @@ export function CaseInspector({
             style={{ color: `var(--color-${tone})`, background: `var(--color-${tone}-soft)` }}
           >
             <h3 className={`verdict-stamp ${styles.stampHeading}`}>{claimText.verdicts[decision.basis]}</h3>
+            {hasMonths(decision) && <MonthBars needed={decision.requiredMonths!} completed={decision.completedMonths!} text={HOME_TEXT[language]} />}
             {explain(analysis, language).map((sentence) => <p key={sentence}>{sentence}</p>)}
           </section>
 
@@ -339,6 +341,7 @@ export function CaseInspector({
                   fact={facts[quote]}
                   pages={item.pages}
                   text={claimText}
+                  language={language}
                 />
               ))}
             </div>
@@ -354,7 +357,7 @@ export function CaseInspector({
                       {claimText.factNames[name]}: <q lang="en">{facts[name].quote}</q>
                     </span>
                   </summary>
-                  <Proof fact={facts[name]} pages={item.pages} text={claimText} />
+                  <Proof fact={facts[name]} pages={item.pages} text={claimText} language={language} />
                 </details>
               ))}
             </section>

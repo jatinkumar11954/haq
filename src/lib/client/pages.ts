@@ -1,5 +1,6 @@
 import { MAX_PAGE_BYTES, MAX_PICKED_BYTES } from "@/config/limits";
 import type { TextItem } from "./highlight";
+import { personalDetailBoxes } from "./pii-detect";
 
 /** One page held only in this tab's memory. */
 export type ClaimPage = {
@@ -124,4 +125,21 @@ export async function fileToPages(file: File, room: number): Promise<ClaimPage[]
 
 export function releasePages(pages: ClaimPage[]) {
   for (const page of pages) URL.revokeObjectURL(page.url);
+}
+
+/**
+ * Paints over the personal details Haq can recognise, in the picture's own pixels, on this device.
+ * Returns null when there is nothing to cover. It can miss details, so the family still looks at each page.
+ */
+export async function coverPersonalDetails(page: ClaimPage): Promise<{ page: ClaimPage; covered: number } | null> {
+  if (!page.textItems) return null;
+  const bitmap = await createImageBitmap(page.image);
+  const { canvas, context } = canvasOf(bitmap.width, bitmap.height);
+  const boxes = personalDetailBoxes(page.textItems, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  if (boxes.length === 0) return null;
+  context.fillStyle = "#000";
+  for (const box of boxes) context.fillRect(box.x, box.y, box.width, box.height);
+  return { page: newPage(await canvasToJpeg(canvas), page.textItems, true), covered: boxes.length };
 }

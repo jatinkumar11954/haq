@@ -16,6 +16,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .syncNotice {
@@ -72,6 +73,7 @@
 
 .formGrid {
   display: grid;
+  align-items: end;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
 }
@@ -200,4 +202,14 @@
 
 @media (min-width: 64rem) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Technical detail for reviewers, folded so the calculators stay the main thing. */
+.coreCard { grid-column: 1 / -1; margin: 0; }
+.coreCard > .toolSub { margin: 1rem 1.25rem; }
+.coreCard > .stackList { margin: 0 1.25rem 1rem; }
+.coreCard > .healthRow { margin: 0 1.25rem 1.25rem; }
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coreCard > .stackList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

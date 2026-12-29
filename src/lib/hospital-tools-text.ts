@@ -61,8 +61,8 @@ export type HospitalToolsText = {
 // Hindi and Telugu need review by a fluent speaker before public launch.
 export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
   en: {
-    sectionTitle: "Hospital self-sufficient TPA tools & Google AI core",
-    sectionSubtitle: "Live calculators running Haq’s exact deterministic rules engine — plus direct visibility into the Google Gemini backend agents.",
+    sectionTitle: "Calculators for the desk",
+    sectionSubtitle: "Try another room, date or renewal, and see the result at once. They use the same tested rules as every verdict.",
     roomSim: {
       title: "Pre-admission room-rent simulator",
       subtitle: "Run a quick counselling estimate before admission using Haq’s whole-paise proportionate deduction rules.",
@@ -118,8 +118,8 @@ export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
     },
   },
   hi: {
-    sectionTitle: "अस्पताल TPA के अपने टूल और Google AI कोर",
-    sectionSubtitle: "हक़ के जाँचे हुए नियम इंजन पर चलने वाले लाइव कैलकुलेटर — और Google Gemini एजेंटों की सीधी स्थिति।",
+    sectionTitle: "डेस्क के लिए कैलकुलेटर",
+    sectionSubtitle: "दूसरा कमरा, तारीख या रिन्यूअल आज़माएँ और नतीजा तुरंत देखें। हर फ़ैसले में यही जाँचे हुए नियम लगते हैं।",
     roomSim: {
       title: "भर्ती से पहले कमरा खर्च कैलकुलेटर",
       subtitle: "भर्ती से पहले परिवार को सही अनुमान दिखाने के लिए हक़ के पूरे पैसे वाले कटौती नियम चलाएँ।",
@@ -175,8 +175,8 @@ export const HOSPITAL_TOOLS_TEXT: Record<Language, HospitalToolsText> = {
     },
   },
   te: {
-    sectionTitle: "ఆసుపత్రి TPA డెస్క్ టూల్స్ & Google AI కోర్",
-    sectionSubtitle: "హక్ ఖచ్చితమైన రూల్స్ కోడ్‌తో నడిచే లైవ్ కాలిక్యులేటర్లు — మరియు Google Gemini ఏజెంట్ల లైవ్ స్టేటస్.",
+    sectionTitle: "డెస్క్ కోసం కాలిక్యులేటర్లు",
+    sectionSubtitle: "వేరే గది, తేదీ లేదా రెన్యువల్ ప్రయత్నించి, ఫలితం వెంటనే చూడండి. ప్రతి నిర్ణయానికీ ఇవే పరీక్షించిన నియమాలు.",
     roomSim: {
       title: "అడ్మిషన్ ముందు గది ఖర్చు కాలిక్యులేటర్",
       subtitle: "అడ్మిట్ అయ్యే ముందే కుటుంబానికి స్పష్టమైన బిల్లు అంచనా చూపడానికి హక్ పైసల లెక్క కోడ్ వాడండి.",

@@ -104,3 +104,15 @@ export function detectPiiBoxes(items: TextItem[]): PiiHit[] {
 
   return hits;
 }
+
+export type PixelBox = { x: number; y: number; width: number; height: number };
+
+/** The boxes to paint over personal details, in picture pixels, with a small margin around each. */
+export function personalDetailBoxes(items: TextItem[], width: number, height: number): PixelBox[] {
+  return detectPiiBoxes(items).map(({ box }) => ({
+    x: Math.max(0, Math.floor(box.x * width) - 6),
+    y: Math.max(0, Math.floor(box.y * height) - 4),
+    width: Math.min(width, Math.ceil(box.width * width) + 12),
+    height: Math.min(height, Math.ceil(box.height * height) + 8),
+  }));
+}

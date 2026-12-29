@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Language } from "@/lib/i18n";
+import { Icon } from "./Icon";
 import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 
 const SPEECH_LANG: Record<Language, string> = {
@@ -51,6 +52,7 @@ export function ReadAloud({ language, spokenText }: { language: Language; spoken
       aria-pressed={speaking}
       onClick={toggle}
     >
+      <Icon name="speaker" />
       {speaking ? extras.stopReading : extras.readAloud}
     </button>
   );

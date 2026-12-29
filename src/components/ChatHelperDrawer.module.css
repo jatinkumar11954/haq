@@ -181,3 +181,10 @@
   font-size: var(--size-small);
   font-weight: 600;
 }
+
+/* On a phone the button is a small circle, so it covers as little of the proof as possible. Its name is still read aloud. */
+@media (max-width: 47.99rem) {
+  .fab { position: relative; justify-content: center; width: 3.5rem; height: 3.5rem; padding: 0; }
+  .fabLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .badge { position: absolute; top: -0.35rem; right: -0.35rem; border: 2px solid var(--color-primary); }
+}

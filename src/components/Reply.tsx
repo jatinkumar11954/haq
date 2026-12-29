@@ -95,7 +95,7 @@ export function Reply({ language, analysis, reply, isWriting, error, onEdit, onR
             }}
           />
           {isLetter && /\[[^\]]+\]/.test(reply.text) && <p className={styles.blanks}>{words.fillBlanks}</p>}
-          <div className="page-actions">
+          <div className={`page-actions ${styles.actions}`}>
             <button type="button" className="primary" onClick={copy}>{words.copy}</button>
             <button type="button" onClick={() => download(reply.text)}>{words.download}</button>
           </div>

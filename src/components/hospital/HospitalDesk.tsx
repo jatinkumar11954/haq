@@ -488,6 +488,10 @@ export function HospitalDesk() {
                           onClick={() => {
                             setSelectedId(item.id);
                             setActionError(null);
+                            // On a phone the case opens below the list, so take the reader to it.
+                            if (!window.matchMedia("(min-width: 64rem)").matches) {
+                              requestAnimationFrame(() => document.getElementById("desk-case")?.scrollIntoView({ block: "start" }));
+                            }
                           }}
                         >
                           <div className={styles.queueItemTop}>
@@ -526,6 +530,7 @@ export function HospitalDesk() {
             </div>
 
             {activeCase && (
+              <div id="desk-case" className={styles.caseSlot}>
               <CaseInspector
                 key={`${activeCase.id}-${language}`}
                 item={activeCase}
@@ -541,6 +546,7 @@ export function HospitalDesk() {
                 onEditReply={editReply}
                 onAsk={askCaseQuestion}
               />
+              </div>
             )}
           </div>
         )}

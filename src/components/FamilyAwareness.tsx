@@ -36,27 +36,29 @@ export function FamilyAwareness({ language }: { language: Language }) {
           </figure>
 
           <div className={styles.cardGrid}>
-            {text.cards.map((card) => (
-              <article key={card.id} className={styles.awarenessCard}>
-                <div className={styles.iconWrap} aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d={CARD_ICONS[card.id]} />
-                  </svg>
+            {text.cards.map((card, index) => (
+              <details key={card.id} name="claim-rules" open={index === 0} className={styles.rule}>
+                <summary>
+                  <span className={styles.iconWrap} aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d={CARD_ICONS[card.id]} />
+                    </svg>
+                  </span>
+                  <span className={styles.ruleTitle}>{card.title}</span>
+                </summary>
+                <div className={styles.ruleBody}>
+                  <p className={styles.cardBody}>{card.body}</p>
+                  <p className={styles.cardTip}>{card.tip}</p>
                 </div>
-                <h3>{card.title}</h3>
-                <p className={styles.cardBody}>{card.body}</p>
-                <p className={styles.cardTip}>{card.tip}</p>
-              </article>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={styles.whySection} aria-labelledby="why-haq-heading">
-        <div className={styles.sectionHead}>
-          <h2 id="why-haq-heading">{text.whyHeading}</h2>
-          <p className={styles.sectionIntro}>{text.whyIntro}</p>
-        </div>
+      <details className={styles.whySection}>
+        <summary>{text.whyHeading}</summary>
+        <p className={styles.sectionIntro}>{text.whyIntro}</p>
 
         <div className={styles.whyGrid}>
           {text.whyItems.map((item) => (
@@ -73,13 +75,11 @@ export function FamilyAwareness({ language }: { language: Language }) {
             </article>
           ))}
         </div>
-      </section>
+      </details>
 
-      <section className={styles.pipelineSection} aria-labelledby="gemini-pipeline-heading">
-        <div className={styles.sectionHead}>
-          <h2 id="gemini-pipeline-heading">{text.pipelineHeading}</h2>
-          <p className={styles.sectionIntro}>{text.pipelineIntro}</p>
-        </div>
+      <details className={styles.pipelineSection}>
+        <summary>{text.pipelineHeading}</summary>
+        <p className={styles.sectionIntro}>{text.pipelineIntro}</p>
 
         <ol className={styles.stageGrid}>
           {stages.map((stage) => (
@@ -90,7 +90,7 @@ export function FamilyAwareness({ language }: { language: Language }) {
             </li>
           ))}
         </ol>
-      </section>
+      </details>
     </div>
   );
 }

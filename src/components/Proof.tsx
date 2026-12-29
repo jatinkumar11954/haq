@@ -2,13 +2,13 @@ import type { ClaimText } from "@/lib/claim-text";
 import { findQuote } from "@/lib/client/highlight";
 import type { ClaimPage } from "@/lib/client/pages";
 import type { Fact } from "@/lib/facts";
+import type { Language } from "@/lib/i18n";
+import { PaperView } from "./PaperView";
 
-type Props = { title?: string; clause?: string | null; fact: Fact; pages: ClaimPage[]; text: ClaimText };
-
-const percent = (fraction: number) => `${fraction * 100}%`;
+type Props = { title?: string; clause?: string | null; fact: Fact; pages: ClaimPage[]; text: ClaimText; language: Language };
 
 /** The exact quote with its page. Highlights only when the place on the page is certain. */
-export function Proof({ title, clause, fact, pages, text }: Props) {
+export function Proof({ title, clause, fact, pages, text, language }: Props) {
   const pageNumber = fact.page ?? 0;
   const page = pages[pageNumber - 1];
   const boxes = page?.textItems ? findQuote(page.textItems, fact.quote ?? "") : null;
@@ -26,12 +26,7 @@ export function Proof({ title, clause, fact, pages, text }: Props) {
       <blockquote lang="en">{fact.quote}</blockquote>
       {page && (
         <figure>
-          <div className="paper">
-            <img src={page.url} alt={`${text.page(pageNumber)}: ${fact.quote}`} />
-            {boxes?.map((box, index) => (
-              <mark key={index} style={{ left: percent(box.x), top: percent(box.y), width: percent(box.width), height: percent(box.height) }} />
-            ))}
-          </div>
+          <PaperView url={page.url} alt={`${text.page(pageNumber)}: ${fact.quote}`} boxes={boxes} language={language} />
           {!boxes && <figcaption>{text.noHighlight}</figcaption>}
         </figure>
       )}

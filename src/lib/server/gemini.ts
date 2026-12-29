@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { BUSY_PAUSE_MS, SECOND_TRY_WITHIN_MS } from "@/config/models";
 import type { ErrorCode } from "@/lib/facts";
 import { CancelledError, runWithin, TimeLimitError } from "@/lib/run-within";
 import { SafeError } from "./errors";
@@ -23,14 +24,31 @@ function codeForStatus(status: number | undefined): ErrorCode {
   return "AI_UNAVAILABLE";
 }
 
-/** Runs one AI call with a hard time limit and no hidden retries. Never starts a call for a closed page. */
+const isBusy = (error: unknown) => codeForStatus((error as { status?: number }).status) === "BUSY";
+
+/** Gemini is sometimes overloaded for a moment. A quick refusal gets one more try, inside the same time limit. */
+async function oneMoreTryIfBusy<T>(signal: AbortSignal, call: () => PromiseLike<T>): Promise<T> {
+  const started = performance.now();
+  try {
+    return await call();
+  } catch (error) {
+    if (!isBusy(error) || signal.aborted || performance.now() - started > SECOND_TRY_WITHIN_MS) throw error;
+    await new Promise((resolve) => setTimeout(resolve, BUSY_PAUSE_MS));
+    if (signal.aborted) throw error;
+    return call();
+  }
+}
+
+/** Runs one AI call with a hard time limit. Never starts a call for a closed page. */
 export async function callWithLimit<T>(
   cancelled: AbortSignal,
   timeoutMs: number,
   call: (options: { signal: AbortSignal; retries: { strategy: "none" } }) => PromiseLike<T>,
 ): Promise<T> {
   try {
-    return await runWithin(timeoutMs, cancelled, (signal) => call({ signal, retries: { strategy: "none" } }));
+    return await runWithin(timeoutMs, cancelled, (signal) =>
+      oneMoreTryIfBusy(signal, () => call({ signal, retries: { strategy: "none" } })),
+    );
   } catch (error) {
     // The original error may quote the request, so it is neither logged nor passed on.
     if (error instanceof CancelledError) throw new SafeError("CANCELLED");

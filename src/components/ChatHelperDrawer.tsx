@@ -7,6 +7,7 @@ import type { ErrorCode } from "@/lib/facts";
 import type { Language } from "@/lib/i18n";
 import type { Exchange } from "./useClaim";
 import styles from "./ChatHelperDrawer.module.css";
+import { Icon } from "./Icon";
 
 const DRAWER_LABELS: Record<
   Language,
@@ -157,7 +158,8 @@ export function ChatHelperDrawer({ language, exchanges, isSample, isWaiting, err
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
       >
-        <span>{labels.fab}</span>
+        <Icon name="chat" />
+        <span className={styles.fabLabel}>{labels.fab}</span>
         {exchanges.length > 0 && <span className={styles.badge}>{exchanges.length}</span>}
       </button>
     </div>

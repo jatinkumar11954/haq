@@ -340,8 +340,8 @@ export function HospitalTools({ language, activeCase }: { language: Language; ac
         </article>
 
         {/* Tool 3: Google AI Agents & Live Core Logic Status */}
-        <article className={styles.toolCard}>
-          <h3 className={styles.toolTitle}>{text.corePanel.title}</h3>
+        <details className={styles.coreCard}>
+          <summary>{text.corePanel.title}</summary>
           <p className={styles.toolSub}>{text.corePanel.subtitle}</p>
 
           <dl className={styles.stackList}>
@@ -383,7 +383,7 @@ export function HospitalTools({ language, activeCase }: { language: Language; ac
               {health.status === "fail" && text.corePanel.healthFail}
             </p>
           </div>
-        </article>
+        </details>
       </div>
     </section>
   );

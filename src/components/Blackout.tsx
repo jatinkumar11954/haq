@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { ClaimText } from "@/lib/claim-text";
 import { canvasToJpeg, type ClaimPage } from "@/lib/client/pages";
-import { detectPiiBoxes } from "@/lib/client/pii-detect";
+import { personalDetailBoxes } from "@/lib/client/pii-detect";
 import type { Language } from "@/lib/i18n";
 import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 import { ScreenTop } from "./ScreenTop";
@@ -93,17 +93,11 @@ export function Blackout({ text, language, page, onSave, onCancel, onDelete }: P
       return;
     }
     const { width: w, height: h } = canvas.current;
-    const hits = detectPiiBoxes(page.textItems);
-    if (hits.length === 0) {
+    const detected: Rect[] = personalDetailBoxes(page.textItems, w, h);
+    if (detected.length === 0) {
       setStatus(extras.autoHideNone);
       return;
     }
-    const detected: Rect[] = hits.map(({ box }) => ({
-      x: Math.max(0, Math.floor(box.x * w) - 6),
-      y: Math.max(0, Math.floor(box.y * h) - 4),
-      width: Math.min(w, Math.ceil(box.width * w) + 12),
-      height: Math.min(h, Math.ceil(box.height * h) + 8),
-    }));
     setBoxes((current) => [...current, ...detected]);
     setStatus(extras.autoHidCount(detected.length));
   }

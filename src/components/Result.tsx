@@ -6,11 +6,12 @@ import { CLAIM_TEXT } from "@/lib/claim-text";
 import type { ClaimPage } from "@/lib/client/pages";
 import { explain } from "@/lib/explain";
 import { COST_FACTS, WAITING_FACTS, type Analysis, type FactName } from "@/lib/facts";
-import type { Language } from "@/lib/i18n";
+import { HOME_TEXT, type Language } from "@/lib/i18n";
 import { planReply } from "@/lib/rules/reply";
 import { LIVE_EXTRAS_TEXT } from "@/lib/test-papers-text";
 import { CostTable } from "./CostTable";
 import { FlowSteps } from "./FlowSteps";
+import { hasMonths, MonthBars } from "./MonthBars";
 import { NeededPapers } from "./NeededPapers";
 import { Proof } from "./Proof";
 import { ProofMeter } from "./ProofMeter";
@@ -79,6 +80,7 @@ export function Result({ language, analysis, seconds, pages, onAddMore, onReply,
             spokenText={[text.verdicts[decision.basis], ...explain(analysis, language)].join(". ")}
           />
         </div>
+        {hasMonths(decision) && <MonthBars needed={decision.requiredMonths!} completed={decision.completedMonths!} text={HOME_TEXT[language]} />}
         {explain(analysis, language).map((sentence) => <p key={sentence}>{sentence}</p>)}
       </section>
 
@@ -111,6 +113,7 @@ export function Result({ language, analysis, seconds, pages, onAddMore, onReply,
               fact={facts[quote]}
               pages={pages}
               text={text}
+              language={language}
             />
           ))}
         </div>
@@ -126,7 +129,7 @@ export function Result({ language, analysis, seconds, pages, onAddMore, onReply,
                   {text.factNames[name]}: <q lang="en">{facts[name].quote}</q>
                 </span>
               </summary>
-              <Proof fact={facts[name]} pages={pages} text={text} />
+              <Proof fact={facts[name]} pages={pages} text={text} language={language} />
             </details>
           ))}
         </section>

@@ -14,3 +14,5 @@ export const PROOF_TIMEOUT_MS = 8_000;
 export const WRITE_TIMEOUT_MS = 12_000;
 /** A refused answer is tried once more only if the first try was this quick. */
 export const SECOND_TRY_WITHIN_MS = 6_000;
+/** How long to wait before asking Gemini again when it says it is busy. */
+export const BUSY_PAUSE_MS = 700;

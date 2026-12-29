@@ -5,6 +5,7 @@ import { HOME_TEXT, LANGUAGES, type Language } from "@/lib/i18n";
 import { ClaimExample } from "./ClaimExample";
 import { FamilyAwareness } from "./FamilyAwareness";
 import styles from "./Home.module.css";
+import { HowItWorks } from "./HowItWorks";
 
 type Props = { language: Language; onLanguage: (language: Language) => void; onStart: () => void; onTrySample: () => void };
 
@@ -60,6 +61,8 @@ export function Home({ language, onLanguage, onStart, onTrySample }: Props) {
           </ul>
           <p className={`disclaimer ${styles.disclaimer}`}>{text.disclaimer}</p>
         </section>
+
+        <HowItWorks language={language} />
 
         <FamilyAwareness language={language} />
       </main>

@@ -147,7 +147,7 @@
 
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
   margin-bottom: 1.25rem;
 }
@@ -624,4 +624,33 @@
   .workspace {
     grid-template-columns: 23rem minmax(0, 1fr);
   }
+}
+
+.caseSlot { min-width: 0; scroll-margin-top: 0.75rem; }
+
+@media (min-width: 64rem) {
+  .kpiGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Phone and tablet: list first, then the chosen case, then the picture. */
+@media (max-width: 63.99rem) {
+  .leftColumn { display: contents; }
+  .deskArtCard { order: 3; }
+}
+
+@media (max-width: 47.99rem) {
+  .topActions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .langSwitch { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .topActions > :global(.primary) { grid-column: 1 / -1; grid-row: 3; }
+  .deskTitle { font-size: 1.85rem; }
+  .kpiCard { min-height: 0; padding: 0.85rem 0.9rem; }
+  .kpiLabel { line-height: 1.35; }
+  .filterGroup { flex-wrap: nowrap; width: calc(100% + 2.5rem); margin-inline: -1.25rem; padding: 0.35rem 1.25rem; overflow-x: auto; scrollbar-width: none; }
+  .filterChip { flex: none; }
+  .searchWrap { flex-basis: 100%; max-width: none; }
+  /* All four tabs are visible, instead of two hidden off the edge. */
+  .tablist { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: visible; }
+  .tab { min-width: 0; white-space: normal; border-bottom: 1px solid var(--color-divider); }
+  .stageControl { width: 100%; }
+  .panelBody { padding: 1rem; }
 }

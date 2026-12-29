@@ -1,0 +1,31 @@
+.how { grid-column: 1 / -1; margin-top: 2.25rem; }
+.how h2 { margin-top: 0; }
+.steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding-bottom: 1.5rem; }
+.steps li:last-child { padding-bottom: 0; }
+/* The line shows that one step leads to the next. */
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 3rem;
+  bottom: 0;
+  left: 1.5rem;
+  border-left: 2px solid var(--color-divider);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.steps h3 { margin: 0.1rem 0 0.15rem; font-size: 1.15rem; }
+.steps p { margin: 0; max-width: 44ch; color: var(--color-text-muted); }
+
+@media (min-width: 56rem) {
+  .steps { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
+  .steps li { grid-template-columns: 1fr; gap: 0.75rem; padding: 0; }
+  .steps li:not(:last-child)::before { top: 1.5rem; bottom: auto; left: 3.75rem; right: -1.25rem; border-left: 0; border-top: 2px solid var(--color-divider); }
+}

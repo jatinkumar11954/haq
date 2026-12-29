@@ -23,7 +23,7 @@ export type LiveExtrasText = {
 export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
   en: {
     testBoxTitle: "No hospital papers handy? Try a made-up test set with live AI",
-    testBoxHint: "Loads made-up pages right here so you can test auto-PII blackout, prompt-injection defense, and a real live Gemini check.",
+    testBoxHint: "Loads made-up pages here. You can try hiding names, a paper with a hidden trick, and a real Gemini check.",
     loadWrongPdf: "Load test PDF: Wrongful denial",
     loadRoomPdf: "Load test PDF: Room-rent check",
     loadAttackPdf: "Load attack test: Prompt injection",
@@ -43,7 +43,7 @@ export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
   },
   hi: {
     testBoxTitle: "अपने कागज़ पास नहीं हैं? लाइव AI जाँच के लिए नकली टेस्ट सेट आज़माएँ",
-    testBoxHint: "यह नकली पन्ने सीधे यहाँ लोड करता है ताकि आप ऑटो-PII ब्लैकआउट, प्रॉम्ट-इंजेक्शन बचाव और असली लाइव Gemini जाँच आज़मा सकें।",
+    testBoxHint: "यहाँ नकली पन्ने खुलते हैं। आप नाम छिपाना, छिपी चाल वाला कागज़ और असली Gemini जाँच आज़मा सकते हैं।",
     loadWrongPdf: "टेस्ट PDF: गलत रिजेक्शन",
     loadRoomPdf: "टेस्ट PDF: कमरा खर्च जाँच",
     loadAttackPdf: "हमला टेस्ट: छिपा निर्देश (इंजेक्शन)",
@@ -63,7 +63,7 @@ export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
   },
   te: {
     testBoxTitle: "ఆసుపత్రి పేపర్లు దగ్గర లేవా? లైవ్ AI కోసం నమూనా టెస్ట్ సెట్ ప్రయత్నించండి",
-    testBoxHint: "నమూనా పేజీలు ఇక్కడే లోడ్ అవుతాయి — ఆటో-PII బ్లాక్అవుట్, ప్రాంప్ట్-ఇంజెక్షన్ రక్షణ, అసలు లైవ్ Gemini చెక్ ప్రయత్నించండి.",
+    testBoxHint: "నమూనా పేజీలు ఇక్కడే లోడ్ అవుతాయి. పేర్లు దాచడం, దాచిన మోసం ఉన్న పత్రం, అసలు Gemini తనిఖీ ప్రయత్నించవచ్చు.",
     loadWrongPdf: "టెస్ట్ PDF: తప్పు రిజెక్షన్",
     loadRoomPdf: "టెస్ట్ PDF: గది అద్దె చెక్",
     loadAttackPdf: "అటాక్ టెస్ట్: దాచిన సూచన (ఇంజెక్షన్)",

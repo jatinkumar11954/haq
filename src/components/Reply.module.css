@@ -2,6 +2,7 @@
   display: block;
   width: 100%;
   min-height: 26rem;
+  field-sizing: content;
   padding: 1rem 1.1rem;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-control);
@@ -11,6 +12,7 @@
   line-height: 1.55;
   resize: vertical;
 }
+div.actions { display: grid; grid-template-columns: 1fr 1fr; }
 .label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
 .safety {
   margin: 0 0 1rem;
