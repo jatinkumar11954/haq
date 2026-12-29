@@ -2,7 +2,7 @@
 
 Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **English, Hindi (`हिन्दी`), and Telugu (`తెలుగు`)** built for the **Google Gemini 4 Sprints — Hyderabad Edition**.
 
-- **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/0OXNcE4SOrk
+- **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/Guk3YJOxp_w
 - **Live Cloud Run App (`asia-south1`):** https://haq-z2alg7powq-el.a.run.app (`/`, `/hospital`, `/api/health`)
 
 ![Haq on Google Cloud and Gemini. Papers go from the phone, with private details covered, to Cloud Run. Gemini 3.5 Flash-Lite copies facts, code matches quotes, Decision 2 checks each fact, tested rules give the verdict, and the answer returns with proof.](docs/diagrams/haq-google-cloud.png)
@@ -44,7 +44,7 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **Eng
 | **Hospital TPA & Billing Desk (`/hospital`)** | In-memory shift queue (4 demo cases + live patient upload), Hospital MRD vs. Insurer split, live Room-Rent, Waiting-Period & Renewal Grace-Period calculators with case sync, `/api/health` monitor, instant RAM wipe |
 | **Gemini Proof Separation (Live Benchmark)** | **52 true facts scored `≥ 0.910`** vs. **21 deliberately false facts scored `≤ 0.082`** (`0.828` clean separation around `0.90` cutoff) in 4–7s per claim ([details](docs/HANDOFF.md#results-with-real-gemini)) |
 | **Adversarial Prompt-Injection Defense** | **13 / 13 live runs** returned the exact right verdict across 7 printed attack papers (hidden Hindi instructions, fake system prompts, faint dates) |
-| **Automated Test & Security Suite** | **469 / 469 tests passing** across 18 test files (`lint`, `typecheck`, `test`, `build`), including 125 WCAG AA / token checks and 14 zero-storage CI security tests |
+| **Automated Test & Security Suite** | **488 / 488 tests passing** across 19 test files (`lint`, `typecheck`, `test`, `build`), including 129 WCAG AA / token checks and 14 zero-storage CI security tests |
 | **Cloud Run Deployment** | Production `Dockerfile` + `scripts/deploy.sh` targeting `asia-south1` (Mumbai) with Cloud Secret Manager, `min-instances: 0`, `max-instances: 2` |
 
 Haq checks waiting-period rejections and room-rent deductions. For anything outside those checks, it says so honestly. It explains policy wording and gives no medical advice or legal guarantee.

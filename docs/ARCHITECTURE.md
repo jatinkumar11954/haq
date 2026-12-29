@@ -25,7 +25,7 @@ Versions are the ones installed on 29 December 2026. `package.json` has the allo
 | AI | Gemini 3.5 Flash-Lite, Interactions API | Read papers, write letters and answers |
 | AI | Gemini Decision 2, Decisions API | Check facts, letters and answers |
 | Google Cloud | Cloud Run, Secret Manager, IAM, Cloud Build, Artifact Registry | Run, protect and build Haq, in a `node:24-slim` container |
-| Tests | Vitest 5.1.2, ESLint 9.39.5 | 469 automated tests and code checks |
+| Tests | Vitest 5.1.2, ESLint 9.39.5 | 488 automated tests and code checks |
 
 The same flow in eight plain steps:
 

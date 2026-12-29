@@ -7,5 +7,5 @@ export default defineConfig([
   ...nextTs,
   // Page images are in-memory blob URLs, which next/image cannot serve.
   { rules: { "@next/next/no-img-element": "off" } },
-  globalIgnores([".next/**", "next-env.d.ts", "kaggle-submission/**", "pitch-kit/**", "test-report/**"]),
+  globalIgnores([".next/**", ".vitest/**", "next-env.d.ts", "kaggle-submission/**", "pitch-kit/**", "test-report/**"]),
 ]);

@@ -4,7 +4,7 @@ Last updated: 29 December 2026. Update this file at the end of each working sess
 
 ## Status
 
-Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sample cases and seven adversarial attack papers: adding papers, 1-click on-device Auto-PII & keyboard pixel blackout, verdict, Proof Meter, yellow PDF highlights, trilingual Read Aloud, floating Ask Haq chat helper, Hospital TPA & Billing Desk (`/hospital`) with live Room-Rent, Waiting-Period & Renewal Grace-Period calculators, Hindi & Telugu month/digit parsing, letters, and Q&A in English, Hindi (`हिन्दी`) and Telugu (`తెలుగు`). All **469 automated tests** across 18 test files, lint (`--max-warnings 0`), type check, and the production build pass.
+Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sample cases and seven adversarial attack papers: adding papers, 1-click on-device Auto-PII & keyboard pixel blackout, verdict, Proof Meter, yellow PDF highlights, trilingual Read Aloud, floating Ask Haq chat helper, Hospital TPA & Billing Desk (`/hospital`) with live Room-Rent, Waiting-Period & Renewal Grace-Period calculators, Hindi & Telugu month/digit parsing, letters, and Q&A in English, Hindi (`हिन्दी`) and Telugu (`తెలుగు`). All **488 automated tests** across 19 test files, lint (`--max-warnings 0`), type check, and the production build pass.
 
 **Live since 29 December 2026:** https://haq-z2alg7powq-el.a.run.app, in the project `gdp-event-xkyv4m`, Mumbai region. The old address, `haq-5lcchmgaka-el.a.run.app`, in the earlier sprint project, still answers with an error. The live Gemini key was made in this project, is on the paid tier, works only for the Gemini API, and is kept in Secret Manager. The key in `.env.local` is a different one, on the free tier.
 
@@ -12,7 +12,7 @@ Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sa
 
 **Bug found by that test:** `/hospital` was built ahead of time, so it had no one-time script code and the browser blocked all its buttons. It never showed in development. The page is now rendered per visit, and `tests/security.test.ts` checks every page for this.
 
-**Demo video v9.** Everything to upload is in `kaggle-submission/UPLOAD-V9/` (not in Git): the video, captions, thumbnails, pictures and Kaggle text. It explains the whole system step by step, what works today, and who it helps. Two Gemini checks in it are live, on made-up papers. Screens marked "Saved sample" are not. The recorder and editor are in `kaggle-submission/video-v5/`. `UPLOAD-V6` holds a version under 3 minutes. Neither is uploaded, so the README still links to the older video.
+**Demo video v11 (live on YouTube):** https://youtu.be/Guk3YJOxp_w, linked in `README.md`. Everything to upload is in `kaggle-submission/UPLOAD-V11/` (not in Git): the video, captions, thumbnails, pictures and Kaggle text. Three Gemini checks in it run live on Cloud Run, on made-up papers. Screens marked "Saved sample" are not. The recorder and editor are in `kaggle-submission/video-v5/`. `UPLOAD-V6` holds an earlier version under 3 minutes.
 
 **Architecture picture.** `docs/diagrams/haq-google-cloud.png`, with an editable `.drawio` file, replaces `haq-gcp-architecture-v2.png` in the README and ARCHITECTURE.md. The old file is still in the folder. It wrongly says "0 Bytes Stored" and "Raw PII never leaves device", as do the older Kaggle PDF and pictures.
 
