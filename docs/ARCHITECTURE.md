@@ -8,6 +8,25 @@ Haq separates **AI reading & quote verification** from **deterministic TypeScrip
 
 Edit it in draw.io: [haq-google-cloud.drawio](diagrams/haq-google-cloud.drawio). It shows only services that Haq uses.
 
+### Technology used
+
+Versions are the ones installed on 29 December 2026. `package.json` has the allowed ranges.
+
+| Part | Technology | Used for |
+|---|---|---|
+| Front end | Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 | Family screens and hospital desk |
+| Front end | CSS Modules | Styles, with colours from `src/config/theme.ts` |
+| Front end | PDF.js (`pdfjs-dist`) 6.5.438 and Canvas | Turn PDFs into pictures and paint over private details, on the device |
+| Front end | Web Speech API | Read aloud, with the device's own voice |
+| Back end | Node.js 24, Next.js 16.5.3 API routes, TypeScript 6.0.3 | `/api/analyze`, `/api/reply`, `/api/ask`, `/api/health` |
+| Back end | Google Gen AI SDK (`@google/genai`) 3.12.0 | Calls to Gemini |
+| Back end | Zod 4.6.7 | Check every request and AI reply |
+| Back end | Node.js `crypto`, HMAC-SHA256 | Seal proven facts, so nobody can change them |
+| AI | Gemini 3.5 Flash-Lite, Interactions API | Read papers, write letters and answers |
+| AI | Gemini Decision 2, Decisions API | Check facts, letters and answers |
+| Google Cloud | Cloud Run, Secret Manager, IAM, Cloud Build, Artifact Registry | Run, protect and build Haq, in a `node:24-slim` container |
+| Tests | Vitest 5.1.2, ESLint 9.39.5 | 469 automated tests and code checks |
+
 The same flow in eight plain steps:
 
 ![How Haq works in eight steps. The family adds papers and covers private details. The server checks the request. Gemini reads, code matches quotes, a second Gemini model proves each fact, and tested rules give the verdict.](diagrams/haq-how-it-works-v3.png)

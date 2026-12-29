@@ -8,7 +8,7 @@ Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sa
 
 **The hosted site was down on 29 December 2026, about 17:20 India time.** Every page of `https://haq-5lcchmgaka-el.a.run.app`, including `/api/health`, answered 503. The cause is not known. The account saved in the `haq` gcloud configuration has no permission to view that service, so the owner must look in the Cloud console. The same code builds and works on this Mac.
 
-**Demo video v8.** Everything to upload is in `kaggle-submission/UPLOAD-V8/` (not in Git): the video, captions, thumbnails, pictures and Kaggle text. It explains the whole system step by step, what works today, and who it helps. Two Gemini checks in it are live, on made-up papers. Screens marked "Saved sample" are not. The recorder and editor are in `kaggle-submission/video-v5/`. `UPLOAD-V6` holds a version under 3 minutes. Neither is uploaded, so the README still links to the older video.
+**Demo video v9.** Everything to upload is in `kaggle-submission/UPLOAD-V9/` (not in Git): the video, captions, thumbnails, pictures and Kaggle text. It explains the whole system step by step, what works today, and who it helps. Two Gemini checks in it are live, on made-up papers. Screens marked "Saved sample" are not. The recorder and editor are in `kaggle-submission/video-v5/`. `UPLOAD-V6` holds a version under 3 minutes. Neither is uploaded, so the README still links to the older video.
 
 **Architecture picture.** `docs/diagrams/haq-google-cloud.png`, with an editable `.drawio` file, replaces `haq-gcp-architecture-v2.png` in the README and ARCHITECTURE.md. The old file is still in the folder. It wrongly says "0 Bytes Stored" and "Raw PII never leaves device", as do the older Kaggle PDF and pictures.
 
