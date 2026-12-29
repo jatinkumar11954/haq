@@ -16,6 +16,8 @@ Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sa
 
 **Architecture picture.** `docs/diagrams/haq-google-cloud.png`, with an editable `.drawio` file, replaces `haq-gcp-architecture-v2.png` in the README and ARCHITECTURE.md. The old file is still in the folder. It wrongly says "0 Bytes Stored" and "Raw PII never leaves device", as do the older Kaggle PDF and pictures.
 
+**New design, live since 29 December 2026 (revision `haq-00005-zir`).** Home is less than half as long on a phone, with technical parts folded. One tap covers names and IDs on every page, and the family still checks each page. Results show month bars and a close-up of the marked words. On a phone, choosing a hospital case scrolls to it. If Gemini refuses a call because it is busy, Haq tries once more inside the same time limit. New Hindi and Telugu words in `src/lib/screen-text.ts` need a fluent speaker. The older demo videos show the earlier design. To go back, send traffic to `haq-00002-jqj`.
+
 **Privacy wording.** On-screen text now says only "Haq does not store your papers". It no longer says "0 bytes stored" or "zero data stored", because Google may keep papers for up to 55 days. `tests/security.test.ts` fails if those phrases return.
 
 **Not proven yet.** Do not claim any of these:
