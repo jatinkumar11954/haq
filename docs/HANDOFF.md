@@ -8,6 +8,8 @@ Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sa
 
 **The hosted site was down on 29 December 2026, about 17:20 India time.** Every page of `https://haq-5lcchmgaka-el.a.run.app`, including `/api/health`, answered 503. The cause is not known. The account saved in the `haq` gcloud configuration has no permission to view that service, so the owner must look in the Cloud console. The same code builds and works on this Mac.
 
+**Demo video v5.** `kaggle-submission/haq-kaggle-demo-v5-1080p.mp4` (2:59, not in Git). It shows two live Gemini checks on made-up papers. Screens marked "Saved sample" are not live. The script, recorder and editor are in `kaggle-submission/video-v5/`. It is not uploaded, so the README still links to the older video.
+
 **Privacy wording.** On-screen text now says only "Haq does not store your papers". It no longer says "0 bytes stored" or "zero data stored", because Google may keep papers for up to 55 days. `tests/security.test.ts` fails if those phrases return.
 
 **Not proven yet.** Do not claim any of these:
