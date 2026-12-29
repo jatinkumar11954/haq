@@ -3,7 +3,7 @@
 Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **English, Hindi (`हिन्दी`), and Telugu (`తెలుగు`)** built for the **Google Gemini 4 Sprints — Hyderabad Edition**.
 
 - **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/0OXNcE4SOrk
-- **Live Cloud Run App (`asia-south1`):** https://haq-5lcchmgaka-el.a.run.app (`/`, `/hospital`, `/api/health`)
+- **Live Cloud Run App (`asia-south1`):** https://haq-z2alg7powq-el.a.run.app (`/`, `/hospital`, `/api/health`)
 
 ![Haq on Google Cloud and Gemini. Papers go from the phone, with private details covered, to Cloud Run. Gemini 3.5 Flash-Lite copies facts, code matches quotes, Decision 2 checks each fact, tested rules give the verdict, and the answer returns with proof.](docs/diagrams/haq-google-cloud.png)
 
@@ -146,7 +146,7 @@ Open http://localhost:8080. The health check is at `/api/health` and should show
 
 ## Deploy to Cloud Run
 
-These steps follow Google's documentation but have **not been run for Haq yet**. They create a public website and can cost money. Use a Google Cloud project made only for Haq, and your own Google account, not a work one.
+Haq was put online this way on 29 December 2026. These steps create a public website and can cost money. Use a Google Cloud project made only for Haq, and your own Google account, not a work one.
 
 ### 1. Get ready, once
 

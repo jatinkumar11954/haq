@@ -87,6 +87,9 @@ describe("content policy", () => {
     expect(policy).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic';");
     expect(policy).toContain("connect-src 'self';");
     expect(policy).not.toContain("unsafe-eval");
+    // A page built ahead of time has no one-time code, so the browser would block all its scripts.
+    const pages = globSync("src/app/**/page.tsx").filter((path) => !path.includes("design"));
+    expect(pages.filter((path) => !readFileSync(path, "utf8").includes('export const dynamic = "force-dynamic"'))).toEqual([]);
   });
 });
 
