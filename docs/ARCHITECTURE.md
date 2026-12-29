@@ -1,10 +1,10 @@
 # Haq: architecture and flows
 
-Haq separates **AI reading & quote verification** from **deterministic TypeScript judgement** across three strict zero-storage security zones so AI can never hallucinate a date, rupee deduction, or verdict.
+Haq separates **AI reading & quote verification** from **deterministic TypeScript judgement** across three zones: the family's device, Haq's server and Google Gemini. AI never chooses the verdict. Haq does not store papers. Google may keep them for up to 55 days to check for misuse.
 
 ## 0. Google Cloud & Gemini Reference Architecture
 
-![Haq Google Cloud & Gemini Reference Architecture](diagrams/haq-gcp-architecture-v2.png)
+![How Haq works in eight steps. The family adds papers and covers private details. The server checks the request. Gemini reads, code matches quotes, a second Gemini model proves each fact, and tested rules give the verdict.](diagrams/haq-how-it-works-v3.png)
 
 ## 1. Detailed Component Architecture
 

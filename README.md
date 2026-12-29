@@ -5,7 +5,7 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **Eng
 - **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/0OXNcE4SOrk
 - **Live Cloud Run App (`asia-south1`):** https://haq-5lcchmgaka-el.a.run.app (`/`, `/hospital`, `/api/health`)
 
-![Haq Google Cloud & Gemini Reference Architecture](docs/diagrams/haq-gcp-architecture-v2.png)
+![How Haq works in eight steps. The family adds papers and covers private details. The server checks the request. Gemini reads, code matches quotes, a second Gemini model proves each fact, and tested rules give the verdict.](docs/diagrams/haq-how-it-works-v3.png)
 
 ## Overview: Problem, Who It Is For & What Haq Does
 
@@ -13,7 +13,7 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **Eng
 - **Who It Is For:**
   1. **Worried Indian patients & family caregivers** reading in **English, Hindi (`हिन्दी`), or Telugu (`తెలుగు`)** with little insurance or technical background.
   2. **Hospital TPA & billing desk coordinators** triaging cashless denials, pre-existing disease (PED) document holds, and pre-admission room-rent counselling.
-- **What Haq Does:** Strips personal identifiers locally on-device (**1-click Auto-PII & keyboard pixel blackout**) so only non-PII policy & bill context leaves the phone; uses **Google Gemini** to extract & double-verify verbatim policy quotes; runs **unit-tested TypeScript** (never AI) to compute calendar months, whole-paise deductions, and one of four honest verdicts (`LOOKS_WRONG`, `LOOKS_VALID`, `NEED_MORE_PAPERS`, `COST_WARNING`); maps yellow highlights onto scanned PDF pages; drafts safe replies; and provides an in-memory **Hospital TPA Desk (`/hospital`)** with live calculators. Haq does not store your papers. Google Gemini processes them and may keep them for up to 55 days to check for misuse.
+- **What Haq Does:** Helps you paint out names, phone numbers and IDs on your own device (**1-click Auto-PII & keyboard pixel blackout**) before anything is sent. Auto-hide can miss details, so check the boxes; uses **Google Gemini** to extract & double-verify verbatim policy quotes; runs **unit-tested TypeScript** (never AI) to compute calendar months, whole-paise deductions, and one of four honest verdicts (`LOOKS_WRONG`, `LOOKS_VALID`, `NEED_MORE_PAPERS`, `COST_WARNING`); maps yellow highlights onto scanned PDF pages; drafts safe replies; and provides an in-memory **Hospital TPA Desk (`/hospital`)** with live calculators. Haq does not store your papers. Google Gemini processes them and may keep them for up to 55 days to check for misuse.
 
 ## 30-Second Judge Verification Guide
 
@@ -31,7 +31,7 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **Eng
 
 | Dimension | Generic ChatGPT / Gemini Chat | Haq |
 |---|---|---|
-| **PII & Medical Privacy** | Raw bills with names, phones & IDs uploaded into logged chat history | **1-click On-device Auto-PII blackout** strips PII first — only context leaves your phone; zero login, zero DB, `store: false`, `pagehide` RAM wipe |
+| **PII & Medical Privacy** | Raw bills with names, phones & IDs uploaded into logged chat history | **1-click on-device blackout** for names and IDs, which you check before sending; no login, no database, `store: false`, page memory cleared on close |
 | **Date & Rupee Math** | LLM arithmetic miscounts leap days, renewal continuity, or proportionate shares | **Unit-tested TypeScript** (`BigInt` whole-paise math & EN/HI/TE calendar rules) decides — AI never decides |
 | **Hallucination Proof Gate** | Confident summaries even when inventing clauses | Plain-code quote checks + **`gemini-decision-2` calibrated proof gate (`≥ 0.90`)** + yellow PDF page highlights |
 | **Honest Refusal & Security** | Drafts weak appeals on valid denials; vulnerable to scan prompt injection | **Refuses dispute letters when insurer is right**; **13/13 adversarial prompt-injection runs passed** |
