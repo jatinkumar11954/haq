@@ -4,6 +4,12 @@ Haq separates **AI reading & quote verification** from **deterministic TypeScrip
 
 ## 0. Google Cloud & Gemini Reference Architecture
 
+![Haq on Google Cloud and Gemini. Papers go from the phone, with private details covered, to Cloud Run. Gemini 3.5 Flash-Lite copies facts, code matches quotes, Decision 2 checks each fact, tested rules give the verdict, and the answer returns with proof.](diagrams/haq-google-cloud.png)
+
+Edit it in draw.io: [haq-google-cloud.drawio](diagrams/haq-google-cloud.drawio). It shows only services that Haq uses.
+
+The same flow in eight plain steps:
+
 ![How Haq works in eight steps. The family adds papers and covers private details. The server checks the request. Gemini reads, code matches quotes, a second Gemini model proves each fact, and tested rules give the verdict.](diagrams/haq-how-it-works-v3.png)
 
 ## 1. Detailed Component Architecture

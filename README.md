@@ -5,7 +5,7 @@ Haq (*meaning "right"*) is a mobile-first, zero-storage web application in **Eng
 - **Public Demo Video (YouTube, no sign-in required):** https://youtu.be/0OXNcE4SOrk
 - **Live Cloud Run App (`asia-south1`):** https://haq-5lcchmgaka-el.a.run.app (`/`, `/hospital`, `/api/health`)
 
-![How Haq works in eight steps. The family adds papers and covers private details. The server checks the request. Gemini reads, code matches quotes, a second Gemini model proves each fact, and tested rules give the verdict.](docs/diagrams/haq-how-it-works-v3.png)
+![Haq on Google Cloud and Gemini. Papers go from the phone, with private details covered, to Cloud Run. Gemini 3.5 Flash-Lite copies facts, code matches quotes, Decision 2 checks each fact, tested rules give the verdict, and the answer returns with proof.](docs/diagrams/haq-google-cloud.png)
 
 ## Overview: Problem, Who It Is For & What Haq Does
 
