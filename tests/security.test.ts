@@ -96,6 +96,9 @@ describe("source code", () => {
   it("never stores, logs or injects claim data", () => {
     const banned = /console\.|localStorage|sessionStorage|indexedDB|document\.cookie|writeFile|appendFile|dangerouslySetInnerHTML|innerHTML|\beval\(/;
     expect(files.filter(({ code }) => banned.test(code)).map(({ path }) => path)).toEqual([]);
+    // Google may keep papers for up to 55 days, so Haq may only promise what Haq itself does.
+    const overclaims = /0 bytes stored|zero data stored|papers stay in memory|0 बाइट|0 బైట్లు/i;
+    expect(files.filter(({ code }) => overclaims.test(code)).map(({ path }) => path)).toEqual([]);
   });
 
   it("keeps the API key and the expected results out of page code", () => {

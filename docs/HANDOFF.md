@@ -6,6 +6,10 @@ Last updated: 29 December 2026. Update this file at the end of each working sess
 
 Deployed to Google Cloud Run (`asia-south1`, Mumbai) and verified on the four sample cases and seven adversarial attack papers: adding papers, 1-click on-device Auto-PII & keyboard pixel blackout, verdict, Proof Meter, yellow PDF highlights, trilingual Read Aloud, floating Ask Haq chat helper, Hospital TPA & Billing Desk (`/hospital`) with live Room-Rent, Waiting-Period & Renewal Grace-Period calculators, Hindi & Telugu month/digit parsing, letters, and Q&A in English, Hindi (`हिन्दी`) and Telugu (`తెలుగు`). All **469 automated tests** across 18 test files, lint (`--max-warnings 0`), type check, and the production build pass.
 
+**The hosted site was down on 29 December 2026, about 17:20 India time.** Every page of `https://haq-5lcchmgaka-el.a.run.app`, including `/api/health`, answered 503. The cause is not known. The account saved in the `haq` gcloud configuration has no permission to view that service, so the owner must look in the Cloud console. The same code builds and works on this Mac.
+
+**Privacy wording.** On-screen text now says only "Haq does not store your papers". It no longer says "0 bytes stored" or "zero data stored", because Google may keep papers for up to 55 days. `tests/security.test.ts` fails if those phrases return.
+
 **Not proven yet.** Do not claim any of these:
 
 - Accuracy rate on messy real-world hospital scans or phone photos (only four made-up sample PDFs and seven adversarial images have been benchmarked with live Gemini so far)

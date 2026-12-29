@@ -30,7 +30,7 @@ export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
     loadingPdf: "Loading test papers…",
     receiptTitle: "Live Gemini verification receipt",
     receiptMeta: (readModel, proofModel, seconds) =>
-      `${readModel} + ${proofModel} · Checked live in ${seconds}s · HMAC-SHA256 sealed · 0 bytes stored`,
+      `${readModel} + ${proofModel} · Checked live in ${seconds}s · HMAC-SHA256 sealed · Haq does not store your papers`,
     loadCaseIntoCalc: (token) => `Load ${token} into calculators`,
     loadedCaseNote: (token) => `Loaded ${token} into the calculators below — tweak dates or room rent to test what-if scenarios.`,
     autoHidePii: "Auto-hide personal details",
@@ -50,7 +50,7 @@ export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
     loadingPdf: "टेस्ट कागज़ लोड हो रहे हैं…",
     receiptTitle: "लाइव Gemini जाँच रसीद",
     receiptMeta: (readModel, proofModel, seconds) =>
-      `${readModel} + ${proofModel} · ${seconds} सेकंड में लाइव जाँच · HMAC-SHA256 सील · 0 बाइट सेव`,
+      `${readModel} + ${proofModel} · ${seconds} सेकंड में लाइव जाँच · HMAC-SHA256 सील · हक़ आपके कागज़ जमा नहीं करता`,
     loadCaseIntoCalc: (token) => `${token} को कैलकुलेटर में लोड करें`,
     loadedCaseNote: (token) => `${token} का डेटा नीचे कैलकुलेटर में भर दिया गया है — तारीख या कमरा बदलकर तुरंत असर देखें।`,
     autoHidePii: "निजी जानकारी अपने-आप छिपाएँ",
@@ -70,7 +70,7 @@ export const LIVE_EXTRAS_TEXT: Record<Language, LiveExtrasText> = {
     loadingPdf: "టెస్ట్ పేపర్లు లోడ్ అవుతున్నాయి…",
     receiptTitle: "లైవ్ Gemini తనిఖీ రసీదు",
     receiptMeta: (readModel, proofModel, seconds) =>
-      `${readModel} + ${proofModel} · ${seconds} సెకన్లలో లైవ్ చెక్ · HMAC-SHA256 సీల్ · 0 బైట్లు సేవ్`,
+      `${readModel} + ${proofModel} · ${seconds} సెకన్లలో లైవ్ చెక్ · HMAC-SHA256 సీల్ · హక్ మీ పత్రాలను నిల్వ చేయదు`,
     loadCaseIntoCalc: (token) => `${token} ను కాలిక్యులేటర్‌లో లోడ్ చేయండి`,
     loadedCaseNote: (token) => `${token} వివరాలు కింది కాలిక్యులేటర్‌లో లోడ్ అయ్యాయి — తేదీలు లేదా గది అద్దె మార్చి ఫలితం చూడండి.`,
     autoHidePii: "వ్యక్తిగత వివరాలు ఆటోమేటిక్‌గా దాచండి",

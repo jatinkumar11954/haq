@@ -65,13 +65,13 @@ export const HOSPITAL_TEXT: Record<Language, HospitalText> = {
   en: {
     skipToContent: "Skip to desk workspace",
     title: "Hospital TPA & Billing Desk",
-    subtitle: "Verify insurer rejections, catch room-rent deductions before admission, and hand families proof-backed replies — with zero data stored.",
+    subtitle: "Verify insurer rejections, catch room-rent deductions before admission, and hand families proof-backed replies. Haq does not store your papers.",
     familyView: "Family view",
     privacyBadge: "In-memory session only — clears on close",
     newLiveCase: "+ Check live patient papers",
     clearDesk: "Clear desk now",
     resetDemo: "Load 4 demo cases",
-    demoBanner: "Demo shift loaded with 4 made-up hospital cases (Not live AI). Add live patient papers anytime — all cases stay in browser memory only.",
+    demoBanner: "Demo shift loaded with 4 made-up hospital cases (Not live AI). Add live patient papers anytime. Haq does not store your papers.",
     liveTag: "Live check",
     sampleTag: "Saved sample · Not live AI",
     departments: {
@@ -144,13 +144,13 @@ export const HOSPITAL_TEXT: Record<Language, HospitalText> = {
   hi: {
     skipToContent: "डेस्क पर सीधे जाएँ",
     title: "अस्पताल TPA और बिलिंग डेस्क",
-    subtitle: "बीमा रिजेक्शन की जाँच करें, भर्ती से पहले कमरे की कटौती पकड़ें, और परिवार को सबूत के साथ साफ़ जवाब दें — बिना कोई डेटा सेव किए।",
+    subtitle: "बीमा रिजेक्शन की जाँच करें, भर्ती से पहले कमरे की कटौती पकड़ें, और परिवार को सबूत के साथ साफ़ जवाब दें। हक़ आपके कागज़ जमा नहीं करता।",
     familyView: "परिवार व्यू",
     privacyBadge: "सिर्फ़ मेमोरी सेशन — बंद करते ही मिट जाएगा",
     newLiveCase: "+ मरीज़ के लाइव कागज़ जाँचें",
     clearDesk: "डेस्क अभी साफ़ करें",
     resetDemo: "4 डेमो केस लोड करें",
-    demoBanner: "डेमो शिफ़्ट में 4 नकली अस्पताल केस लोड हैं (लाइव AI नहीं)। आप कभी भी असली मरीज़ के कागज़ जाँच सकते हैं — सब कुछ सिर्फ़ ब्राउज़र मेमोरी में रहता है।",
+    demoBanner: "डेमो शिफ़्ट में 4 नकली अस्पताल केस लोड हैं (लाइव AI नहीं)। आप कभी भी असली मरीज़ के कागज़ जाँच सकते हैं। हक़ आपके कागज़ जमा नहीं करता।",
     liveTag: "लाइव जाँच",
     sampleTag: "नमूना · लाइव AI नहीं",
     departments: {
@@ -223,13 +223,13 @@ export const HOSPITAL_TEXT: Record<Language, HospitalText> = {
   te: {
     skipToContent: "డెస్క్ పని ప్రదేశానికి వెళ్లండి",
     title: "ఆసుపత్రి TPA & బిల్లింగ్ డెస్క్",
-    subtitle: "బీమా రిజెక్షన్లు సరిచూడండి, అడ్మిషన్ ముందే గది అద్దె కోతలను గుర్తించండి, కుటుంబాలకు ఆధారాలతో జవాబు ఇవ్వండి — డేటా సేవ్ చేయకుండా.",
+    subtitle: "బీమా రిజెక్షన్లు సరిచూడండి, అడ్మిషన్ ముందే గది అద్దె కోతలను గుర్తించండి, కుటుంబాలకు ఆధారాలతో జవాబు ఇవ్వండి. హక్ మీ పత్రాలను నిల్వ చేయదు.",
     familyView: "కుటుంబ వ్యూ",
     privacyBadge: "మెమరీ సెషన్ మాత్రమే — మూసేస్తే పోతుంది",
     newLiveCase: "+ రోగి లైవ్ పేపర్లు చెక్ చేయండి",
     clearDesk: "డెస్క్ ఇప్పుడే క్లియర్ చేయండి",
     resetDemo: "4 డెమో కేసులు లోడ్ చేయండి",
-    demoBanner: "డెమో షిఫ్ట్‌లో 4 నమూనా ఆసుపత్రి కేసులు ఉన్నాయి (లైవ్ AI కాదు). ఎప్పుడైనా అసలు రోగి పేపర్లు చెక్ చేయవచ్చు — అన్నీ బ్రౌజర్ మెమరీలోనే ఉంటాయి.",
+    demoBanner: "డెమో షిఫ్ట్‌లో 4 నమూనా ఆసుపత్రి కేసులు ఉన్నాయి (లైవ్ AI కాదు). ఎప్పుడైనా అసలు రోగి పేపర్లు చెక్ చేయవచ్చు. హక్ మీ పత్రాలను నిల్వ చేయదు.",
     liveTag: "లైవ్ చెక్",
     sampleTag: "నమూనా · లైవ్ AI కాదు",
     departments: {
